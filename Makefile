@@ -25,17 +25,17 @@
 #   September 2000	TG - Adaptation to qdos-gcc cross-compiler.
 #   1st October 2000	TG - Changed for qdos-gcc math specific functions.
 
-
-P = /usr/local/qdos-gcc/bin/
+PREFIX ?= /opt/qdos-gcc/
+P = $(PREFIX)/bin/
 I = ./include/
-LIBDIR = /usr/local/qdos-gcc/lib/
 
-CC = /usr/local/qdos-gcc/bin/cc
-AS = /usr/local/qdos-gcc/bin/as
-MAC = /usr/local/qdos-gcc/bin/qmac
-LD = /usr/local/qdos-gcc/bin/ld
-SLB = /usr/local/qdos-gcc/bin/slb
+CC = qdos-gcc
+AS = as
+MAC = qmac
+LD = ld
+SLB = slb
 CP = cp
+INSTALL ?= install
 RM = rm
 FIND = find
 
@@ -60,8 +60,8 @@ ASFLAGS = -V
 .SUFFIXES : .x .s .asm .o .rel .hdr .h
 
 # Installation directory.
-LIBDIR = /usr/local/qdos-gcc/lib/
-INCDIR = /usr/local/qdos-gcc/include/
+LIBDIR = $(PREFIX)/share/qdos/lib/
+INCDIR = $(PREFIX)/share/qdos/include/
 
 #   Program Initialisation routines
 IN = init/
@@ -917,9 +917,10 @@ lattice:$(LATTICE)
 #
 #   Standard utility capabilities
 #
-install: libc.a $(IN)crt.o $(IN)crespr.o $(IN)qlstart.o
-	$(CP) -f libc.a $(LIBDIR)libc.a
-	$(CP) -rf $(I)* $(INCDIR)
+# Install the artifacts produced by make.
+install: install-includes
+	$(INSTALL) -d "$(LIBDIR)"
+	$(INSTALL) -m 644 libc.a "$(LIBDIR)"
 # Although the following should work, the modules are untested. It is better
 # to use v4.24i crt.o/crespr.o/qlstart.o then...
 #
@@ -927,9 +928,7 @@ install: libc.a $(IN)crt.o $(IN)crespr.o $(IN)qlstart.o
 #	$(SLB) -cr $(LIBDIR)crt.o $(IN)crt.o
 #	$(SLB) -cr $(LIBDIR)crespr.o $(IN)crespr.o
 #	$(SLB) -cr $(LIBDIR)qlstart.o $(IN)qlstart.o
-	$(CP) -f $(IN)crt.o $(LIBDIR)crt.o
-	$(CP) -f $(IN)crespr.o $(LIBDIR)crespr.o
-	$(CP) -f $(IN)qlstart.o $(LIBDIR)qlstart.o
+	$(INSTALL) -m 644 $(IN)crt.o $(IN)crespr.o $(IN)qlstart.o "$(LIBDIR)"
 
 clean:
 	$(FIND) . -name "*.o" -exec rm {} \;
@@ -937,8 +936,12 @@ clean:
 distclean: clean
 	$(RM) -f lib*.a wlist* ylist* slb*
 
+.PHONY: install install-includes
 install-includes:
-	$(CP) -rf $(I)* $(INCDIR)
+	$(FIND) "$(I)"* -type f -exec sh -c '\
+		for header do \
+			$(INSTALL) -D -m 644 "$$header" "$(INCDIR)/$${header#"$(I)"}" || exit 1; \
+		done' sh {} +
 
 #------------------------ Header file dependencies -------------------------
 #   This section identifies all depenedencies of the files making up the
