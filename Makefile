@@ -432,7 +432,7 @@ TRAP1 = $(TRAP1_RLL)
 #   QDOS Trap 2
 Q2 = qdos/trap2/
 TRAP2_RLL = $(Q2)ioclose.o  $(Q2)iodelete.o $(Q2)ioformat.o $(Q2)ioopen.o \
-            $(Q2)ioa_sown.o # $(Q2)ioa_cnam.o 
+            $(Q2)ioa_sown.o $(Q2)ioa_cname.o
 TRAP2 = $(TRAP2_RLL)
 
 #   QDOS Trap 3

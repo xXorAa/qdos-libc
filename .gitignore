@@ -1,0 +1,26 @@
+# QDOS-GCC and native C68 build outputs
+*.o
+*_o
+/*.a
+/*_a
+/libc.rll
+/libc_rll
+
+# SLB link order and symbol lists
+/slbstart
+/slbstart.tmp
+/slbstart_tmp
+/slblist
+/slblist.tmp
+/slblist_tmp
+/slblist.rll
+/slblist_rll
+/slbend
+/slbend.tmp
+/slbend_tmp
+/wlist
+/wlist.rll
+/wlist_rll
+/ylist
+/ylist.rll
+/ylist_rll
