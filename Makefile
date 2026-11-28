@@ -673,7 +673,7 @@ HEADERS =   $(I)arpa/ftp.h      $(I)arpa/inet.h     $(I)arpa/telnet.h \
 QMAC_SOURCES = $(wildcard init/*.asm defaults/*.asm qdos/qptr/sprite/*.asm)
 QMAC_OBJECTS = $(QMAC_SOURCES:.asm=.o)
 
-all :   libc.a  libfpu.a libxt.a libxa.a libxc.a $(QMAC_OBJECTS)
+all :   libc.a  libfpu.a libxt.a libxa.a libxc.a $(QMAC_OBJECTS) $(IN)qlstart.o
 
 # all :   libc.a libc.rll
 
@@ -930,7 +930,7 @@ lattice:$(LATTICE)
 #   Standard utility capabilities
 #
 # Install the artifacts produced by make.
-install: install-includes
+install: install-includes $(IN)qlstart.o
 	$(INSTALL) -d "$(LIBDIR)"
 	$(INSTALL) -m 644 libc.a "$(LIBDIR)"
 # Although the following should work, the modules are untested. It is better
