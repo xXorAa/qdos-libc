@@ -30,14 +30,22 @@ P = /usr/local/qdos-gcc/bin/
 I = ./include/
 LIBDIR = /usr/local/qdos-gcc/lib/
 
+ifneq ($(filter default undefined,$(origin CC)),)
 CC = /usr/local/qdos-gcc/bin/cc
+endif
+ifneq ($(filter default undefined,$(origin AS)),)
 AS = /usr/local/qdos-gcc/bin/as
-MAC = /usr/local/qdos-gcc/bin/qmac
-LD = /usr/local/qdos-gcc/bin/ld
-SLB = /usr/local/qdos-gcc/bin/slb
-CP = cp
+endif
+MAC ?= /usr/local/qdos-gcc/bin/qmac
+ifneq ($(filter default undefined,$(origin LD)),)
+LD = ld
+endif
+SLB ?= /usr/local/qdos-gcc/bin/slb
+CP ?= cp
+ifneq ($(filter default undefined,$(origin RM)),)
 RM = rm
-FIND = find
+endif
+FIND ?= find
 
 # Settings to _not_ include debug code
 DEFINES = "-DNOT_REACHED=assert(0)" -DNDEBUG
@@ -754,17 +762,17 @@ ylist : slblist slbstart
 slblist: init
 	@$(SLB) -v -Lslblist.tmp $(C68OBJ) $(LIBOBJASM) $(LIBOBJ) $(STDIO)
 	tsort slblist.tmp >slblist
-	@rm -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
+	@$(RM) -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
 
 slbstart : $(LIBSTART)
 	@$(SLB) -v -Lslbstart.tmp $(LIBSTART)
 	tsort slbstart.tmp >slbstart
-	@rm -fv slbstart.tmp
+	@$(RM) -fv slbstart.tmp
 
 slbend : $(LIBEND)
 	@$(SLB) -v -Lslbend.tmp $(LIBEND)
 	tsort slbend.tmp >slbend
-	@rm -fv slbend.tmp
+	@$(RM) -fv slbend.tmp
 
 #
 #   RLL version of C library
@@ -778,12 +786,12 @@ LIBOBJ_RLL= $(THINGS_RLL)   $(QVECT_RLL)    $(TRAP1_RLL)    $(TRAP2_RLL) \
             $(MISC_RLL)     $(DEFAULT_RLL)  $(INIT_RLL)     $(C68OBJ_RLL)
 
 libc.rll : libc.a $(IN)libcrll.o wlist.rll ylist.rll
-	ld -R -S $(IN)libcrll.o $(C68OBJ) $(LIBOBJ_RLL)
+	$(LD) -R -S $(IN)libcrll.o $(C68OBJ) $(LIBOBJ_RLL)
 
 slblist.rll:
 	@$(SLB) -v -Lslblist.tmp $(LIBOBJ_RLL)
 	tsort slblist.tmp >slblist.rll
-	@rm -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
+	@$(RM) -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
 
 wlist.rll : $(LIBOBJ_RLL)
 	@$(SLB) -vU -Wwlist.rll $(LIBOBJ_RLL)
@@ -849,7 +857,11 @@ $(Q)isdirdev.o : $(Q)isdirdev.c
 #    $(RM) $(RMFLAGS) $*.s
 
 .asm.o:
+ifdef QMAC_AS
+	$(QMAC_AS) --qmac --sroff $< -o $@
+else
 	$(MAC) $< -ERRORS $*.list -BIN $@ -NOWINDS
+endif
 
 .hdr.h:
 	packhdr $< $@
@@ -932,7 +944,7 @@ install: libc.a $(IN)crt.o $(IN)crespr.o $(IN)qlstart.o
 	$(CP) -f $(IN)qlstart.o $(LIBDIR)qlstart.o
 
 clean:
-	$(FIND) . -name "*.o" -exec rm {} \;
+	$(FIND) . -name "*.o" -exec $(RM) {} \;
 
 distclean: clean
 	$(RM) -f lib*.a wlist* ylist* slb*

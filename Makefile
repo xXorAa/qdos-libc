@@ -29,15 +29,27 @@ PREFIX ?= /opt/qdos-gcc/
 P = $(PREFIX)/bin/
 I = ./include/
 
+# GNU make's built-in CC and AS count as defined even without a tool override.
+ifneq ($(filter default undefined,$(origin CC)),)
 CC = qdos-gcc
-AS = as
-MAC = qmac
-LD = ld
-SLB = slb
-CP = cp
+endif
+ifneq ($(filter default undefined,$(origin AS)),)
+AS = qdos-as
+endif
+# Use QMAC_AS=../xtc68/build/as68 to select a sibling XTC68 build.
+QMAC_AS ?= qmac
+ifneq ($(filter default undefined,$(origin LD)),)
+LD = qld
+endif
+SLB ?= slb
+CP ?= cp
 INSTALL ?= install
+ifneq ($(filter default undefined,$(origin RM)),)
 RM = rm
-FIND = find
+endif
+FIND ?= find
+
+export CC AS QMAC_AS LD SLB CP INSTALL RM FIND
 
 # Settings to _not_ include debug code
 DEFINES = "-DNOT_REACHED=assert(0)" -DNDEBUG
@@ -658,7 +670,10 @@ HEADERS =   $(I)arpa/ftp.h      $(I)arpa/inet.h     $(I)arpa/telnet.h \
             $(I)varargs.h \
             $(I)wchar.h     $(I)wctype.h
 
-all :   libc.a  libfpu.a libxt.a libxa.a libxc.a
+QMAC_SOURCES = $(wildcard init/*.asm defaults/*.asm qdos/qptr/sprite/*.asm)
+QMAC_OBJECTS = $(QMAC_SOURCES:.asm=.o)
+
+all :   libc.a  libfpu.a libxt.a libxa.a libxc.a $(QMAC_OBJECTS)
 
 # all :   libc.a libc.rll
 
@@ -688,10 +703,7 @@ LIBSTART = $(DF)Cstart.o $(IN)Cinit.o $(SIGSTART)
 
 LIBEND = $(SIGEND) $(DF)reloc.o
 
-pre_comp:
-	./precomp
-
-libc.a : pre_comp $(HEADERS) $(C68OBJ) $(LIBOBJASM) $(LIBOBJ)\
+libc.a : $(HEADERS) $(C68OBJ) $(LIBOBJASM) $(LIBOBJ)\
          $(STDIO) $(LIBSTART) $(LIBEND) $(IN)libc.o \
          slbstart slblist slbend wlist ylist wlist.rll ylist.rll
 	$(RM) -f libc.a
@@ -754,17 +766,17 @@ ylist : slblist slbstart
 slblist: init
 	@$(SLB) -v -Lslblist.tmp $(C68OBJ) $(LIBOBJASM) $(LIBOBJ) $(STDIO)
 	tsort slblist.tmp >slblist
-	@rm -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
+	@$(RM) -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
 
 slbstart : $(LIBSTART)
 	@$(SLB) -v -Lslbstart.tmp $(LIBSTART)
 	tsort slbstart.tmp >slbstart
-	@rm -fv slbstart.tmp
+	@$(RM) -fv slbstart.tmp
 
 slbend : $(LIBEND)
 	@$(SLB) -v -Lslbend.tmp $(LIBEND)
 	tsort slbend.tmp >slbend
-	@rm -fv slbend.tmp
+	@$(RM) -fv slbend.tmp
 
 #
 #   RLL version of C library
@@ -778,12 +790,12 @@ LIBOBJ_RLL= $(THINGS_RLL)   $(QVECT_RLL)    $(TRAP1_RLL)    $(TRAP2_RLL) \
             $(MISC_RLL)     $(DEFAULT_RLL)  $(INIT_RLL)     $(C68OBJ_RLL)
 
 libc.rll : libc.a $(IN)libcrll.o wlist.rll ylist.rll
-	ld -R -S $(IN)libcrll.o $(C68OBJ) $(LIBOBJ_RLL)
+	$(LD) -R -S $(IN)libcrll.o $(C68OBJ) $(LIBOBJ_RLL)
 
 slblist.rll:
 	@$(SLB) -v -Lslblist.tmp $(LIBOBJ_RLL)
 	tsort slblist.tmp >slblist.rll
-	@rm -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
+	@$(RM) -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
 
 wlist.rll : $(LIBOBJ_RLL)
 	@$(SLB) -vU -Wwlist.rll $(LIBOBJ_RLL)
@@ -848,8 +860,8 @@ $(Q)isdirdev.o : $(Q)isdirdev.c
 #    $(AS) $(ASFLAGS) $*.s
 #    $(RM) $(RMFLAGS) $*.s
 
-.asm.o:
-	$(MAC) $< -ERRORS $*.list -BIN $@ -NOWINDS
+%.o: %.asm Makefile
+	$(QMAC_AS) --qmac --sroff $< -o $@
 
 .hdr.h:
 	packhdr $< $@
@@ -931,7 +943,7 @@ install: install-includes
 	$(INSTALL) -m 644 $(IN)crt.o $(IN)crespr.o $(IN)qlstart.o "$(LIBDIR)"
 
 clean:
-	$(FIND) . -name "*.o" -exec rm {} \;
+	$(FIND) . -name "*.o" -exec $(RM) {} \;
 
 distclean: clean
 	$(RM) -f lib*.a wlist* ylist* slb*
