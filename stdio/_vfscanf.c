@@ -16,6 +16,7 @@
 #define NEXTCH()	(nbytes++, ch = getc(fp))
 #define ENDFIELD() \
   if (fieldok) { \
+        matched++; \
 	if (! noassign) items++; \
   } \
   else \
@@ -41,6 +42,7 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 
 {
   int items;			/* number of items done */
+  int matched;			/* completed conversions, including suppressed */
   int ch;			/* next character */
   int lch;			/* lowercase version of character */
   int i;			/* general index */
@@ -62,10 +64,11 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
   bitstring(cset, CHARSET); /* set for %[] */
 
 /* Prime the look ahead character */
-  if ((ch = getc(fp)) == EOF)
-	return EOF;
+  if (*fmt == 0)
+        return 0;
+  ch = getc(fp);
 
-  for (nbytes = items = 0; ; fmt++) {
+  for (nbytes = items = matched = 0; ; fmt++) {
 
 /* Skip whitespace in format */
 #ifdef GENERIC
@@ -76,13 +79,18 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 	  skipspace = 1;
 
 /* Check for end of format or end of input */
-	if (*fmt == 0 || ch == EOF)
-	  goto Putback;
+        if (*fmt == 0) {
+          (void) ungetc(ch, fp);
+          return items;
+        }
+        if (ch == EOF && *fmt != '%')
+          goto Putback;
 
 /* Check for verbatim character */
 	if (*fmt != '%') {
-	  while (BLANK(ch))
-		NEXTCH();
+          if (skipspace)
+            while (BLANK(ch))
+              NEXTCH();
 
 	  if (ch != *fmt)
 		goto Putback;
@@ -124,7 +132,7 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 	  fmt++;
 
 /* Skip whitespace in the input stream */
-	if (skipspace || (*fmt != 'c' && *fmt != '[')) {
+        if (skipspace || (*fmt != 'c' && *fmt != '[' && *fmt != 'n')) {
 	  while (isspace(ch))
 		NEXTCH();
 	}
@@ -143,7 +151,15 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 
 /* Bytes read */
 	case 'n':
-	  *(VA_ARG(args, int *)) = nbytes;
+          if (!noassign) {
+            if (shortflag)
+              *VA_ARG(args, short *) = (short) nbytes;
+            else if (longflag)
+              *VA_ARG(args, long *) = (long) nbytes;
+            else
+              *VA_ARG(args, int *) = nbytes;
+          }
+          matched++;
 	  break;
 
 /* Pointer */
@@ -153,63 +169,56 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 	  goto oxud;
 
 /* General integer */
-	case 'i':
-
-/* Octal or hexadecimal indication */
-	  if (fieldwidth != 0 && ch == '0') {
-	NEXTCH();
-	if (--fieldwidth != 0) {
-	  if (ch == 'x' || ch == 'X') {
-		NEXTCH();
-		radix = 16;
-	  }
-	  else {
-		radix = 8;
-		lastdigit = '7';
-	  }
-	}
-	goto atoi;
-	  }
-/* Fall through to signed decimal */
-
-	case 'd': sign	= 1;				  goto oxud;
+	case 'i': radix = 0; sign = 1; goto oxud;
+	case 'd': sign = 1; goto oxud;
 	case 'o': radix = 8; lastdigit = '7'; goto oxud;
-	case 'x': radix = 16;
+	case 'x': radix = 16; goto oxud;
 	case 'u':
 
 oxud:
+/* All integer conversions permit an optional sign. */
+          if (fieldwidth != 0 && (ch == '+' || ch == '-')) {
+            negative = (ch == '-');
+            NEXTCH();
+            if (fieldwidth > 0)
+              fieldwidth--;
+          }
 
-/* Look for sign if number is signed */
-	  if (fieldwidth != 0) {
-	if (sign) {
-	  if (ch == '+') {
-		NEXTCH();
-		fieldwidth--;
-	  }
-	  else if (ch == '-') {
-		negative = 1;
-		NEXTCH();
-		fieldwidth--;
-	  }
-	}
+/* %i selects decimal, octal or hexadecimal from the prefix.  The
+ * initial zero is a valid digit even if no more input follows. */
+          if (radix == 0) {
+            radix = 10;
+            if (fieldwidth != 0 && ch == '0') {
+              fieldok = 1;
+              NEXTCH();
+              if (fieldwidth > 0)
+                fieldwidth--;
+              radix = 8;
+              lastdigit = '7';
+              if (fieldwidth != 0 && (ch == 'x' || ch == 'X')) {
+                radix = 16;
+                lastdigit = '9';
+                fieldok = 0;
+                NEXTCH();
+                if (fieldwidth > 0)
+                  fieldwidth--;
+              }
+            }
+          }
+/* %x also accepts the optional 0x prefix. */
+          else if (radix == 16 && fieldwidth != 0 && ch == '0') {
+            fieldok = 1;
+            NEXTCH();
+            if (fieldwidth > 0)
+              fieldwidth--;
+            if (fieldwidth != 0 && (ch == 'x' || ch == 'X')) {
+              fieldok = 0;
+              NEXTCH();
+              if (fieldwidth > 0)
+                fieldwidth--;
+            }
+          }
 
-/* Look for leading 0x for hexadecimal */
-	else {
-	  if (radix == 16 && ch == '0') {
-		NEXTCH();
-		if (--fieldwidth != 0) {
-		  if (ch != 'x' && ch != 'X')
-		fieldok = 1;
-		  else {
-		NEXTCH();
-		fieldwidth--;
-		  }
-		}
-	  }
-	}
-	  }
-
-atoi:
 
 /* Scan and convert */
 	  while (fieldwidth < 0 || fieldwidth--) {
@@ -300,7 +309,7 @@ atoi:
 	  }
 
 /* Terminate the string with a null */
-	  if (! noassign)
+	  if (fieldok && ! noassign)
 	*p++ = 0;
 	  ENDFIELD();
 	  break;
@@ -352,7 +361,7 @@ atoi:
 	  }
 
 /* Terminate string with null */
-	  if (! noassign)
+	  if (fieldok && ! noassign)
 	*p++ = 0;
 	  ENDFIELD();
 	  break;
@@ -362,6 +371,8 @@ atoi:
 /* Restore the look ahead character */
 Putback:
   (void) ungetc(ch, fp);
+  if (ch == EOF && items == 0 && matched == 0)
+    return EOF;
   return items;
 
 
