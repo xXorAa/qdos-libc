@@ -463,7 +463,12 @@ Precision:
 
 /* Number of bytes output */
 	  case 'n':
-	*(VA_ARG(args, int *)) = bytes;
+	if ((flag & F_SHORT) != 0)
+	  *(VA_ARG(args, short *)) = (short) bytes;
+	else if ((flag & F_LONG) != 0)
+	  *(VA_ARG(args, long *)) = (long) bytes;
+	else
+	  *(VA_ARG(args, int *)) = (int) bytes;
 	continue;
 
 /* Pointer */
@@ -515,8 +520,8 @@ oxud:
 	}
 	else {
 	  if ((flag & F_SHORT) != 0)
-		if (sign) vi = (int) VA_ARG(args, short);
-		else	  vi = (int) VA_ARG(args, unsigned short);
+		if (sign) vi = (short) VA_ARG(args, int);
+		else	  vi = (unsigned short) VA_ARG(args, int);
 	  else
 		if (sign) vi = (int) VA_ARG(args, int);
 		else	  vi = (int) VA_ARG(args, unsigned);
