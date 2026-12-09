@@ -173,7 +173,7 @@ static int sys_read _LIB_F3_( int,			   fd,	   \
 				}
 				len -= num_read;
 				totread += num_read;
-				((char *)buf) += num_read;
+				buf = (char *)buf + num_read;
 			} 
 			while (num_read == to_read
 				  && (len != 0L) 

@@ -102,7 +102,7 @@ static int sys_write  _LIB_F3_( int,           fd,     \
 
     for ( tot_written = num_written = 0 ;
              (to_write = len) > 0L  && (is_atomic || SYS_PENDING(pf)==0);
-                (len -= num_written), (((char *)buf) += num_written))
+                (len -= num_written), (buf = (char *)buf + num_written))
     {
         switch (uptr->ufbtyp)
         {

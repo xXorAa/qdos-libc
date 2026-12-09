@@ -30,9 +30,9 @@ int qstrncmp _LIB_F3_( const struct QLSTR *, string1, \
      *  is larger than 'maxsize' temporarily adjust length
      */
     if ((size1 = string1->qs_strlen) > maxsize)
-        (short)string1->qs_strlen = maxsize;
+        ((struct QLSTR *)string1)->qs_strlen = maxsize;
     if ((size2 = string2->qs_strlen) > maxsize)
-        (short)string2->qs_strlen = maxsize;
+        ((struct QLSTR *)string2)->qs_strlen = maxsize;
     /*
      *  Do the comparison
      */
@@ -41,8 +41,8 @@ int qstrncmp _LIB_F3_( const struct QLSTR *, string1, \
      *  Restore original string lengths before
      *  returning the result of the comparison
      */
-    (short)string1->qs_strlen = size1;
-    (short)string2->qs_strlen = size2;
+    ((struct QLSTR *)string1)->qs_strlen = size1;
+    ((struct QLSTR *)string2)->qs_strlen = size2;
     return (reply);
 }
 
