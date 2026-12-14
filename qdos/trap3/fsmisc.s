@@ -1,4 +1,4 @@
-;   
+;
 ;   FILE:   f s m i s c
 ;
 ;   QDOS routines to do a variety of Flining System Operations

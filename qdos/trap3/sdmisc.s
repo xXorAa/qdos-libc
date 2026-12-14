@@ -1,4 +1,4 @@
-;   
+;
 ;   FILE:   s d m i s c
 ;
 ;   QDOS routines for the majority of screen I/O handling
@@ -400,4 +400,3 @@ __iog_fill:
     moveq   #$35,d0
     move.l  6+4(a7),d1       ; Parameter 3 is a long for d1
     bra     share
-

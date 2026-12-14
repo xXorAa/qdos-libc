@@ -176,4 +176,3 @@ __wm_hitaw:
 wma_rts:
         tst.l   d0
         rts
-

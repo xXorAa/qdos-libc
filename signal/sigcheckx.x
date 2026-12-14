@@ -1,7 +1,7 @@
 ;
 ;   S i g C h e c k V
 ;
-;   This is a the signal checking vector that 
+;   This is a the signal checking vector that
 ;   is called from the _user() routine.
 ;
 ;   This is a double indirection.   The reason
@@ -22,5 +22,4 @@
     .globl  __SigCheckVector
 
 __SigCheckVector:
-    dc.l    0
-
+    .dc.l    0

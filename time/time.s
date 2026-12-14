@@ -9,4 +9,3 @@
 
 _time:
     jmp     __Time
-

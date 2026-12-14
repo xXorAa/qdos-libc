@@ -1,9 +1,9 @@
 #
 /*
- * memchr - search for a byte
- *
- *  If CSTRING is not defined, then assembler version is used
- *  N.B. The assembler is not portable to other processor types,
+ ; memchr - search for a byte
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;  N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -13,8 +13,8 @@
 #include <string.h>
 
 /*
- * CHARBITS should be defined only if the compiler lacks "unsigned char".
- * It should be a mask, e.g. 0377 for an 8-bit machine.
+ ; CHARBITS should be defined only if the compiler lacks "unsigned char".
+ ; It should be a mask, e.g. 0377 for an 8-bit machine.
  */
 #ifndef CHARBITS
 #define UNSCHAR(c)  ((unsigned char)(c))
@@ -85,4 +85,3 @@ I1_1:
 #endif /* TARGET == M68000 */
 
 #endif
-

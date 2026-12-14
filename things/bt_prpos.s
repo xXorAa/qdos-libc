@@ -5,7 +5,7 @@
 ;
 ; Position primary in button frame. Allocates a hole in the button frame and
 ; calls wm_prpos to position it. If successful, it clears wwork.flag so that
-; there is no shadow!
+; there is no shadow;
 ;
 ; Equivalent to C routine:
 ;
@@ -55,4 +55,3 @@ __bt_prpos:
 btp_exit:
         movem.l (sp)+,d2/a4
         rts
-

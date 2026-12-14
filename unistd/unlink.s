@@ -9,4 +9,3 @@
 
 _unlink:
     jmp     __Unlink
-

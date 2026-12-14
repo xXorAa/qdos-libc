@@ -12,8 +12,4 @@
 
     .globl  LIBRLL_VER
 
-LIBRLL_VER:   
-
-
-
-
+LIBRLL_VER:

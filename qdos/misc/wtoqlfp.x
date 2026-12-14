@@ -1,13 +1,13 @@
 /*
- *  Routine to use the QL's own ROM based word to QLFLOAT
- *  convert routine.
- *
- *  Equivalent to C call :
- *      QLFLOAT *w_to_qlfp( QLFLOAT *qlfp, WORD i);
- *
- *  AMENDMENT HISTORY
- *  ~~~~~~~~~~~~~~~~~
- *  06 Nov 93   DJW   - Added underscore to entry point names
+ ;  Routine to use the QL's own ROM based word to QLFLOAT
+ ;  convert routine.
+ ;
+ ;  Equivalent to C call :
+ ;      QLFLOAT *w_to_qlfp( QLFLOAT *qlfp, WORD i);
+ ;
+ ;  AMENDMENT HISTORY
+ ;  ~~~~~~~~~~~~~~~~~
+ ;  06 Nov 93   DJW   - Added underscore to entry point names
  */
 
     .text
@@ -27,4 +27,3 @@ _w_to_qlfp:
     move.l  a1,d0               ; Set return address
     movem.l (a7)+,d7/a6
     rts
-

@@ -18,7 +18,4 @@
 
     .globl  LIBCURSES_VER
 
-LIBCURSES_VER:   
-
-
-
+LIBCURSES_VER:

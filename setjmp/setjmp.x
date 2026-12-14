@@ -45,4 +45,3 @@ nonzero:
     move.l  (a0)+,(sp)      ; restore return address
     movem.l (a0),d2-d7/a2-a5; restore registers
     rts
-

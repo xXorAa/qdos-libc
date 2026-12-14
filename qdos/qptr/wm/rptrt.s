@@ -36,7 +36,7 @@ __wm_rptrt:
         move.w  SAVEREG+6,d2        ; event
         moveq   #WM_RPTRT,d0        ; vector wanted
         move.l  d0,a0               ; ... and save in A0
-        jsr     __wm_chkv           ; Check we know WMAN vector 
+        jsr     __wm_chkv           ; Check we know WMAN vector
         bmi     finish              ; ... NO, exit immediately
         jsr     0(a0,d0.l)          ; ... YES, call vector
         tst.l   d0                  ; error occurred ?
@@ -45,4 +45,3 @@ __wm_rptrt:
 finish:
         movem.l (sp)+,d2/d3/a4      ; restore saved registers
         rts
-

@@ -9,4 +9,3 @@
 
 _memcmp:
     jmp     __MemCmp
-

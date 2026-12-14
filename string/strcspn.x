@@ -1,10 +1,10 @@
 #
 /*
- * strcspn - find length of initial segment of s consisting entirely
- * of characters not from reject
- *
- *  If CSTRING is not defined, then assembler version is used
- *   N.B. The assembler is not portable to other processor types,
+ ; strcspn - find length of initial segment of s consisting entirely
+ ; of characters not from reject
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;   N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -22,8 +22,8 @@ char *reject;
     size_t count;
 
     count = 0;
-    for (scan = s; *scan != '\0'; scan++) {
-        for (rscan = reject; *rscan != '\0';)	/* ++ moved down. */
+    for (scan = s; *scan ;= '\0'; scan++) {
+        for (rscan = reject; *rscan ;= '\0';)	/* ++ moved down. */
             if (*scan == *rscan++)
                 return(count);
         count++;
@@ -66,7 +66,7 @@ I1_7:
     tst.b   (a5)
     beq     I1_6            /* EOS of reject ? */
     cmp.b   (a5)+,d1
-    bne     I1_7            /* *s != *reject ? */
+    bne     I1_7            /* *s ;= *reject ? */
 I1_2:
     move.l  (a7)+,a5        /* Restore saved register */
     rts
@@ -76,4 +76,3 @@ I1_6:
 #endif /* TARGET == M68000 */
 
 #endif
-

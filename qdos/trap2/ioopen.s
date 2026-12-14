@@ -52,11 +52,10 @@ shared:
     moveq.l #1,d0                       ; byte code
     moveq.l #-1,d1                      ; current job
     trap    #2                          ; do call
-    tst.l   d0                          ; OK ? 
+    tst.l   d0                          ; OK ?
     bne     fin                         ; ... NO, exit with error code
     move.l  a0,d0                       ; ... YES, set channel id as reply
 fin:
     move.l  (a7)+,d3                    ; restore saved registers
     unlk    a5                          ; remove work space
     rts
-

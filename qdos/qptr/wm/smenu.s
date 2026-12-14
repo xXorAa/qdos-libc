@@ -46,4 +46,3 @@ __wm_smenu:
 wms_exit:
         movem.l (sp)+,d2/d3/a2-a4
         rts
-

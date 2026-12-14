@@ -60,4 +60,3 @@ wms_swcomm:
 fin:
         movem.l (sp)+,d2/a1/a3/a4
         rts
-

@@ -1,15 +1,15 @@
 #
 /*
- *      s t r c hg r
- *     ( i n d e x )
- *
- *  strchr() = ANSI form.       index() = BSD form.
- *
- *  Return a pointer to the first occurence of <symbol> in <string>.
- *  NULL is returned if <symbol> is not found.
- *
- *  If CSTRING is not defined, then the assembler version is used.
- *  N.B. This is not portable to other processor types
+ ;      s t r c hg r
+ ;     ( i n d e x )
+ ;
+ ;  strchr() = ANSI form.       index() = BSD form.
+ ;
+ ;  Return a pointer to the first occurence of <symbol> in <string>.
+ ;  NULL is returned if <symbol> is not found.
+ ;
+ ;  If CSTRING is not defined, then the assembler version is used.
+ ;  N.B. This is not portable to other processor types
  */
 
 #ifdef CSTRING
@@ -22,7 +22,7 @@ char charwanted;
   char *scan;
 
   /* The odd placement of the two tests is so NUL is findable. */
-  for (scan = s; *scan != charwanted;)  /* ++ moved down for opt. */
+  for (scan = s; *scan ;= charwanted;)  /* ++ moved down for opt. */
     if (*scan++ == '\0') return((char *) NULL);
   return((char *) scan);
 }

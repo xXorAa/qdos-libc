@@ -19,7 +19,8 @@ OBJ =   Xalloca32$(S)o Xdiv$(S)o Xmul$(S)o stackcheck$(S)o stmttrace$(S)o \
 XOBJ = Xalloca16$(S)o
 
 CC = cc -c -maxerr=1
-AS = cc -c
+AS68 ?= as68
+AS = $(AS68)
 LN = cc -ms -maxerr=1
 AR = ar
 LIB = /usr/lib

@@ -8,7 +8,7 @@
 ;
 ;   int fs_date( chanid_t chan, timeout_t timeout, char type, long *sr_date )
 ;   int fs_vers( chanid_t chid, timeout_t timeout, long *key )
-; 
+;
 ; if type = 0 - then access update date, if type = 2, then access backup date
 ; if *sr_date = -1 then read date,
 ; if *sr_date = 0 then set requested date to current date
@@ -76,4 +76,3 @@ shared:
     move.l  d1,(a1)             ; date set or read
     movem.l (a7)+,d3/a2/a3      ; restore saved registers
     rts
- 

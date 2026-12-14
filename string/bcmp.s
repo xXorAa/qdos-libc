@@ -9,4 +9,3 @@
 
 _bcmp:
     jmp     __Bcmp
-

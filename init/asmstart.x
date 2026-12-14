@@ -6,4 +6,3 @@
 ;   be the case with a program written in pure assembler.
 
     .text
-

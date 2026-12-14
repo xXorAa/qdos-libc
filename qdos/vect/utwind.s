@@ -8,7 +8,7 @@
 ;                             8           c
 ; AMENDMENT HISTORY
 ; ~~~~~~~~~~~~~~~~~
-;   10 Jul 93   DJW     Removed use of _oserr - merely returns the 
+;   10 Jul 93   DJW     Removed use of _oserr - merely returns the
 ;                       QDOS error code on failure.
 ;
 ;   06 Nov 93   DJW   - Added underscore to entry point name
@@ -43,4 +43,3 @@ fin:
     movem.l (a7)+,d2-d3/a2-a3   ; restore register variables
     unlk    a6
     rts
-

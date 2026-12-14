@@ -67,4 +67,3 @@ shared:
     move.l  d1,d0               ; set return value
     movem.l (a7)+,d2/d3/a2/a3    ; restore saved registers
     rts
-

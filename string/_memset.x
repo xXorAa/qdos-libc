@@ -1,9 +1,9 @@
 #
 /*
- * memset - set bytes
- *
- * CHARBITS should be defined only if the compiler lacks "unsigned char".
- * It should be a mask, e.g. 0377 for an 8-bit machine.
+ ; memset - set bytes
+ ;
+ ; CHARBITS should be defined only if the compiler lacks "unsigned char".
+ ; It should be a mask, e.g. 0377 for an 8-bit machine.
  */
 
 #ifdef CSTRING
@@ -30,15 +30,15 @@ size_t size;
     scan = (char *)s;
     uc = UNSCHAR(ucharfill);
     for (n = size; n > 0; n--)
-        *scan++ = uc;
+        ;scan++ = uc;
 
     return(s);
 }
 /*
- *  b z e r o
- *
- *  BSD compatible routine to set memory to zeroes.
- *  (ANSI uses memset instead)
+ ;  b z e r o
+ ;
+ ;  BSD compatible routine to set memory to zeroes.
+ ;  (ANSI uses memset instead)
  */
 
 #include <memory.h>
@@ -161,4 +161,3 @@ l60:    move.l  4(sp),d0
 #endif /* TARGET == M68000 */
 
 #endif
-

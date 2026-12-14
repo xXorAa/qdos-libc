@@ -44,5 +44,4 @@ joinloop:
 
     move.w  d0,-(a0)        ; now store length of QDOS string
     move.l  a0,d0           ; set start address as exit reply
-    rts 
-
+    rts

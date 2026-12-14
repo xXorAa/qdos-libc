@@ -46,4 +46,3 @@ share:
     move.l  4(a7),d0
     jsr     (a1)
     rts
-

@@ -1,28 +1,28 @@
 /*
- *      _ c h _ c h o w n
- *
- *  routine to change the owning job of a channel
- *
- *      int _ch_chown( chanid_t chid, jobid_t jobid)
- *
- *  jobid may be -1 for current job.
- *
- *  returns:
- *      success     0
- *      failure     QDOS error code (which is negative)
- *
- *  Amendment History:
- *  ~~~~~~~~~~~~~~~~~
- *  10 MAY 93   DJW   - Reworked code to avoid unecessary jumps
- *
- *  10 Jul 93   DJW   - Removed link/ulnk instructions by making parameter
- *                      access relative to a7
- *                    - Removed setting of _oserr variable.  Now returns
- *                      the QDOS error code (which is negative) on failure
- *
- *  06 Nov 93   DJW   - Added undersocre to entry point name
- *
- *  21 Jul 98   DJW   - Changed to user _super() and _superend() routines
+ ;      _ c h _ c h o w n
+ ;
+ ;  routine to change the owning job of a channel
+ ;
+ ;      int _ch_chown( chanid_t chid, jobid_t jobid)
+ ;
+ ;  jobid may be -1 for current job.
+ ;
+ ;  returns:
+ ;      success     0
+ ;      failure     QDOS error code (which is negative)
+ ;
+ ;  Amendment History:
+ ;  ~~~~~~~~~~~~~~~~~
+ ;  10 MAY 93   DJW   - Reworked code to avoid unecessary jumps
+ ;
+ ;  10 Jul 93   DJW   - Removed link/ulnk instructions by making parameter
+ ;                      access relative to a7
+ ;                    - Removed setting of _oserr variable.  Now returns
+ ;                      the QDOS error code (which is negative) on failure
+ ;
+ ;  06 Nov 93   DJW   - Added undersocre to entry point name
+ ;
+ ;  21 Jul 98   DJW   - Changed to user _super() and _superend() routines
  */
 
     .text
@@ -67,4 +67,3 @@ exit:
     jsr     __superend          ; exit this level of supervisor mode
     movem.l (a7)+,d2-d4/a3-a4   ; Restore saved registers
     rts
-

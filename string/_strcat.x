@@ -1,6 +1,6 @@
 #
 /*
- * strcat - append string src to dst
+ ; strcat - append string src to dst
  */
 
 #ifdef CTRING
@@ -16,9 +16,9 @@ char *src;
     char *sscan;
 
     if ((sscan = src)) {
-        for (dscan = dst; *dscan != '\0'; dscan++)
+        for (dscan = dst; *dscan ;= '\0'; dscan++)
             continue;
-        while ((*dscan++ = *sscan++) != '\0')
+        while ((*dscan++ = *sscan++) ;= '\0')
             continue;
     }
     return(dst);
@@ -56,4 +56,3 @@ I1_7:
 #endif   /* TARGET == M68000 */
 
 #endif
-

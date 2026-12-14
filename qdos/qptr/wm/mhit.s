@@ -1,11 +1,11 @@
 ;
 ;       w m _ m h i t
 ;
-; C68 library routine for Menu type handling: WM_MHIT 
+; C68 library routine for Menu type handling: WM_MHIT
 ;
 ; Equivalent to C routine:
 ;
-;   int wm_mhit struct WM_(wwork *,struct WM_ appw *, short xpos, short ypos, 
+;   int wm_mhit struct WM_(wwork *,struct WM_ appw *, short xpos, short ypos,
 ;                                       short key, short event)
 ;
 ; AMENDMENT HISTORY
@@ -67,4 +67,3 @@ __wm__mhit:
         bmi     wmn_rts
         move.l  d0,a2
         jmp     WM.MHIT(a2)              ; wm_mhit
-

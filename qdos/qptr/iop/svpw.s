@@ -9,7 +9,7 @@
 ; Equivalent to C routine:
 ;
 ;   int iop_rspw( long chid, timeout_t timeout, struct WM_wsiz *area,
-;                         short start_x, short start_y, 
+;                         short start_x, short start_y,
 ;                         int keepsave, void **save_address);
 ;
 ;   int iop_svpw( chanid_t chid, timeout_t timeout, struct WM_wsiz *area,
@@ -31,7 +31,7 @@
 ;                        parameter as reported by Nathan van der Aunera)
 ;
 ;    1 Aug 94   Nathan Van der AuWWWWera
-;                     - yet again !!! Nothing can be done right it seems.
+;                     - yet again ;!! Nothing can be done right it seems.
 ;                       It IS NOT so simple to combine both routines into one.
 ;                       What happens is that when using iop_rspw the
 ;                       save-address gets overwritten by the x,y coordinates.
@@ -93,4 +93,3 @@ SHARED:
 
     movem.l  (a7)+,d3/a2
     rts
-    

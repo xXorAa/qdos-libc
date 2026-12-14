@@ -5,7 +5,7 @@
 ;
 ; Equivalent to C routine:
 ;
-; int   wm_msect(struct WM_work *, struct WM_appw *, short xpos, short ypos, 
+; int   wm_msect(struct WM_work *, struct WM_appw *, short xpos, short ypos,
 ;                                short key, short event, struct WM_mctrl *)
 ;
 ; The mctrl structure is used to pass information to the wm_pansc function
@@ -66,4 +66,3 @@ __wm_msect:
 wms_exit:
         movem.l (sp)+,d2/d3/d4/a2/a3/a4
         rts
-

@@ -38,4 +38,3 @@ __iop_swdf:
 
     move.l  (a7)+,d3
     rts
-

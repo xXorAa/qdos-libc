@@ -1,6 +1,6 @@
 #
 /*
- * strcmp - compare string s1 to s2
+ ; strcmp - compare string s1 to s2
  */
 /* <0 for <, 0 for ==, >0 for > */
 
@@ -20,9 +20,9 @@ char *scan2;
     } while (c1 && c1 == c2);
 
     /*
-     * The following case analysis is necessary so that characters
-     * which look negative collate low against normal characters but
-     * high against the end-of-string NUL.
+     ; The following case analysis is necessary so that characters
+     ; which look negative collate low against normal characters but
+     ; high against the end-of-string NUL.
      */
     if (c1 == c2)
         return(0);
@@ -67,4 +67,3 @@ I1_1:
 #endif /* TARGET == M68000 */
 
 #endif
-

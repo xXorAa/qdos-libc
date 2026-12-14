@@ -27,4 +27,3 @@ __ioa_clos:                       ; SMS entry point
     move.l  4(a7),a0
     trap    #2
     rts
-

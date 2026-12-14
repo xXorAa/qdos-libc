@@ -16,4 +16,3 @@
 __open:
     move.l  __OpenVector,a0     ; get vector value
     jmp     (a0)                ; ... and follow it
-

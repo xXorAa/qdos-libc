@@ -25,7 +25,7 @@ WORKLEN	equ	64			; size of stack work area reserved for QL format name
 
 SMS.ZTHG equ  $2a
 
-_sms_zthg: 
+_sms_zthg:
 	link	a5,#-WORKLEN		; create workspace on stack
 	move.l	4+4(a5),-(sp)		; name
 	pea	-WORKLEN(a5)		; qlstr location

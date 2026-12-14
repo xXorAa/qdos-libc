@@ -9,4 +9,3 @@
 
 _dup2:
     jmp     __Dup2
-

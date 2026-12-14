@@ -2,7 +2,7 @@
 ;
 ;   Copyright 1992, HaPeSu (Hans-Peter Sulzer)
 ;   may be included into the C68-compilation system
-;   but MUST NOT be included into commercially sold libraries!!!
+;   but MUST NOT be included into commercially sold libraries;!!
 ;
 ;   int ioppick(long job_id)
 ;
@@ -59,7 +59,7 @@ other:
 ;
 ; int main(int argc,char *argv[]){
 ; int rorre;
-; if (argc != 2)
+; if (argc ;= 2)
 ;     return ERR_BP;
 ; job_id = 0L;
 ; sscanf(argv[1],"%lx",&job_id);
@@ -71,4 +71,3 @@ other:
 ;     printf("Job_id: %lx,  Error: %ld\n",job_id,rorre);
 ; return rorre;
 ; }
-

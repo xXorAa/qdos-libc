@@ -36,7 +36,6 @@ endif
 ifneq ($(filter default undefined,$(origin AS)),)
 AS = /usr/local/qdos-gcc/bin/as
 endif
-MAC ?= /usr/local/qdos-gcc/bin/qmac
 ifneq ($(filter default undefined,$(origin LD)),)
 LD = ld
 endif
@@ -65,7 +64,7 @@ OPTFLAGS = -O2 -fno-omit-frame-pointer #-fno-strength-reduce
 CCFLAGS = -c -I$(I) $(DEFINES)
 ASFLAGS = -V
 
-.SUFFIXES : .x .s .asm .o .rel .hdr .h
+.SUFFIXES : .x .s .o .rel .hdr .h
 
 # Installation directory.
 LIBDIR = /usr/local/qdos-gcc/lib/
@@ -76,7 +75,7 @@ IN = init/
 #   C68 initial startup modules
 CRTOBJ = $(IN)crt.o         $(IN)crtrll.o   $(IN)crespr.o  $(IN)asmstart.o 
 
-INIT_RLL = $(IN)callRLM.o   $(IN)thingtrap.o
+INIT_RLL = $(IN)callrlm.o   $(IN)thingtrap.o
 
 INIT =  $(INIT_RLL) \
         $(IN)_cmdchans.o    $(IN)_envsetup.o    $(IN)_initcon.o \
@@ -142,7 +141,7 @@ FCNTL =   $(F)_chkufb.o     $(F)_conread.o  $(F)_conwrite.o \
           $(F)_newufb.o     $(F)_open.o     $(F)_openufb.o \
           $(F)creat.o       $(F)fcntl.o \
           $(F)fdmode.o      $(F)iomode.o \
-          $(F)open.o        $(F)opene.o     $(F)qopen.o     $(F)Xopen.o 
+          $(F)open.o        $(F)opene.o     $(F)qopen.o     $(F)xopen.o 
 
 #   Routines from libgen.h header that are in both LIBC_A and LIBGEN_A
 G = libgen/
@@ -166,7 +165,7 @@ MS = misc/
 MISC_RLL =  $(MS)iscon.o    $(MS)wait.o
 MISC =      $(MISC_RLL) \
             $(MS)assert.o   $(MS)cachestate.o \
-            $(MS)cCallRLM.o $(MS)fopene.o  \
+            $(MS)ccallrlm.o $(MS)fopene.o  \
             $(MS)pclose.o   $(MS)popen.o \
             $(MS)rename.o
 
@@ -445,7 +444,7 @@ TRAP2 = $(TRAP2_RLL)
 
 #   QDOS Trap 3
 Q3 = qdos/trap3/
-TRAP3_RLL = $(Q3)Cextop.o \
+TRAP3_RLL = $(Q3)cextop.o \
         $(Q3)fsdate.o   $(Q3)fsldsv.o   $(Q3)fsmdinf.o  $(Q3)fsmkdir.o \
         $(Q3)fsmisc.o   $(Q3)fspos.o    $(Q3)fsposab.o  $(Q3)fsrename.o \
         $(Q3)ioedlin.o  $(Q3)iofbyte.o  $(Q3)iomisc.o  \
@@ -540,52 +539,52 @@ SP   = lib68k/
 IEEE = libieee/
 
 C68OBJ_RLL= \
-        $(SP)Xalloca32.o  $(SP)Xdiv.o       $(SP)Xmul.o \
-        $(SP)Xbfasop.o    $(SP)Xbfget.o     $(SP)Xbfput.o \
-	$(SP)GXmul.o      $(SP)GXdiv.o \
-        $(IEEE)Xnorm4.o   $(IEEE)Xnorm8.o \
+        $(SP)xalloca32.o  $(SP)xdiv.o       $(SP)xmul.o \
+        $(SP)xbfasop.o    $(SP)xbfget.o     $(SP)xbfput.o \
+	$(SP)gxmul.o      $(SP)gxdiv.o \
+        $(IEEE)xnorm4.o   $(IEEE)xnorm8.o \
         $(IEEE)sfcmp.o	  $(IEEE)dfcmp.o \
-        $(IEEE)Yasdivsf.o $(IEEE)Yasdivdf.o \
-        $(IEEE)Yasmulsf.o $(IEEE)Yasmuldf.o \
-        $(IEEE)Yasopsf.o  $(IEEE)Yasopdf.o \
-        $(IEEE)Ysfadd.o   $(IEEE)Ydfadd.o  \
-        $(IEEE)Ysfdiv.o   $(IEEE)Ydfdiv.o \
-        $(IEEE)Ysfmul.o   $(IEEE)Ydfmul.o \
-        $(IEEE)Ysfneg.o   $(IEEE)Ydfneg.o  \
-        $(IEEE)Ysfinc.o   $(IEEE)Ydfinc.o  \
-        ${IEEE}Ysftst.o   ${IEEE}Ydftst.o \
-        $(IEEE)Ysftodf.o  $(IEEE)Ydftosf.o \
-        $(IEEE)Ysfltosf.o $(IEEE)Ydfltodf.o \
-        $(IEEE)Ysfutosf.o $(IEEE)Ydfutodf.o \
-        $(IEEE)Ysftol.o   $(IEEE)Ydftol.o  \
-        $(IEEE)Ysftoul.o  $(IEEE)Ydftoul.o \
-        $(IEEE)FPcheck.o \
-        $(IEEE)GYdfadd.o  $(IEEE)GYdfdiv.o   $(IEEE)GYdfltodf.o \
-        $(IEEE)GYdfmul.o  $(IEEE)GYdftol.o   $(IEEE)GYdftosf.o \
-        $(IEEE)GYsfadd.o  $(IEEE)GYsfdiv.o   $(IEEE)GYsfltosf.o \
-        $(IEEE)GYsfmul.o  $(IEEE)GYsftodf.o  $(IEEE)GYsftol.o
+        $(IEEE)yasdivsf.o $(IEEE)yasdivdf.o \
+        $(IEEE)yasmulsf.o $(IEEE)yasmuldf.o \
+        $(IEEE)yasopsf.o  $(IEEE)yasopdf.o \
+        $(IEEE)ysfadd.o   $(IEEE)ydfadd.o  \
+        $(IEEE)ysfdiv.o   $(IEEE)ydfdiv.o \
+        $(IEEE)ysfmul.o   $(IEEE)ydfmul.o \
+        $(IEEE)ysfneg.o   $(IEEE)ydfneg.o  \
+        $(IEEE)ysfinc.o   $(IEEE)ydfinc.o  \
+        ${IEEE}ysftst.o   ${IEEE}ydftst.o \
+        $(IEEE)ysftodf.o  $(IEEE)ydftosf.o \
+        $(IEEE)ysfltosf.o $(IEEE)ydfltodf.o \
+        $(IEEE)ysfutosf.o $(IEEE)ydfutodf.o \
+        $(IEEE)ysftol.o   $(IEEE)ydftol.o  \
+        $(IEEE)ysftoul.o  $(IEEE)ydftoul.o \
+        $(IEEE)fpcheck.o \
+        $(IEEE)gydfadd.o  $(IEEE)gydfdiv.o   $(IEEE)gydfltodf.o \
+        $(IEEE)gydfmul.o  $(IEEE)gydftol.o   $(IEEE)gydftosf.o \
+        $(IEEE)gysfadd.o  $(IEEE)gysfdiv.o   $(IEEE)gysfltosf.o \
+        $(IEEE)gysfmul.o  $(IEEE)gysftodf.o  $(IEEE)gysftol.o
 
-#       $(SP)Xlldiv.o	  $(SP)Xllmul.o     $(SP)Xllshift.o
+#       $(SP)xlldiv.o	  $(SP)xllmul.o     $(SP)xllshift.o
 
 #   long double support routines that are not yet ready for use
 #        $(IEEE)XNorm12.o)\
 #        $(IEEE)lfcmp.o \
-#        $(IEEE)Ysftolf.o \
-#        $(IEEE)Ydftolf.o \
-#        $(IEEE)Yasdivlf.o \
-#        $(IEEE)Yasmullf.o \
-#        $(IEEE)Yasoplf.o \
+#        $(IEEE)ysftolf.o \
+#        $(IEEE)ydftolf.o \
+#        $(IEEE)yasdivlf.o \
+#        $(IEEE)yasmullf.o \
+#        $(IEEE)yasoplf.o \
 #        $(IEEE)Ylfadd.o  \
 #        $(IEEE)Ylfdiv.o \
 #        $(IEEE)Ylfmul.o \
-#        $(IEEE)Ylfneg.o \
+#        $(IEEE)ylfneg.o \
 #        $(IEEE)Ylfinc.o \
-#        $(IEEE)Ylftst.o \
+#        $(IEEE)ylftst.o \
 #        $(IEEE)Ylftosf.o \
 #        $(IEEE)Ylftodf.o \
 #        $(IEEE)Ylfltolf.o \
 #        $(IEEE)Ylfutolf.o \
-#        $(IEEE)Ylftol.o \
+#        $(IEEE)ylftol.o \
 #        $(IEEE)Ylftoul.o 
 
 #   coldfire support routines that are not yet completed
@@ -601,7 +600,7 @@ C68OBJ_RLL= \
 C68OBJ= $(C68OBJ_RLL) \
         $(SP)stackcheck.o $(SP)stmttrace.o \
         $(IEEE)frexp.o  $(IEEE)ldexp.o  $(IEEE)modf.o   $(IEEE)modff.o \
-        $(IEEE)Xerror.o 
+        $(IEEE)xerror.o 
 
 #   Old c68 routines retained for compatibility with old libraries
 
@@ -668,7 +667,6 @@ HEADERS =   $(I)arpa/ftp.h      $(I)arpa/inet.h     $(I)arpa/telnet.h \
 
 all :   libc.a  libfpu.a libxt.a libxa.a libxc.a
 
-# all :   libc.a libc.rll
 
 #
 #   Standard C library.
@@ -684,7 +682,7 @@ LIBOBJ =    $(QMISC)    $(LATTICE)  $(CTYPE)    $(GEN)    $(GRP) \
 #   These functions must ALWAYS be at the start of the
 #   LIBC librayr in exactly the order given
 #
-LIBSTART = $(DF)Cstart.o $(IN)Cinit.o $(SIGSTART)
+LIBSTART = $(DF)cstart.o $(IN)cinit.o $(SIGSTART)
 
 
 #
@@ -701,7 +699,7 @@ pre_comp:
 
 libc.a : pre_comp $(HEADERS) $(C68OBJ) $(LIBOBJASM) $(LIBOBJ)\
          $(STDIO) $(LIBSTART) $(LIBEND) $(IN)libc.o \
-         slbstart slblist slbend wlist ylist wlist.rll ylist.rll
+         slbstart slblist slbend wlist ylist
 	$(RM) -f libc.a
 	$(SLB) -crv libc.a $(IN)libc.o 
 	$(SLB) -crv -mslbstart libc.a
@@ -724,19 +722,19 @@ $(IN)crt.x      :  $(IN)crtjob.x    $(IN)crtdata.x \
                    $(IN)proctype.x  $(IN)cache.x
 #	@touch  $(IN)crt.x
 
-$(IN)crt.o      :  $(IN)crt.x       $(IN)relocGST.x $(IN)relocLD.x \
-                   $(IN)proctype.x  $(IN)cache.x    $(IN)Cinit.x \
+$(IN)crt.o      :  $(IN)crt.x       $(IN)relocgst.x $(IN)relocld.x \
+                   $(IN)proctype.x  $(IN)cache.x    $(IN)cinit.x \
                    $(IN)crtjob.x    $(IN)crtdata.x 
 #	$(CC) -c -I$(C)init/ $(IN)crt.x
 
 $(IN)crespr.x   :  $(IN)crtdata.x   $(IN)proctype.x  $(IN)cache.x
 #	@touch  $(IN)crespr.x
 
-$(IN)crespr.o   :  $(IN)crespr.x    $(IN)relocGST.x $(IN)relocLD.x
+$(IN)crespr.o   :  $(IN)crespr.x    $(IN)relocgst.x $(IN)relocld.x
 #	$(CC) -c -I$(C)init/ $(IN)crespr.x
 
 $(IN)crtrll.x   :  $(IN)crtjob.x    $(IN)crtdata.x \
-                   $(IN)callRLM.x   $(IN)thingtrap.x
+                   $(IN)callrlm.x   $(IN)thingtrap.x
 #	@touch  $(IN)crtrll.x
 
 $(IN)crtrll.o   :  $(IN)crtrll.x
@@ -745,8 +743,8 @@ $(IN)crtrll.o   :  $(IN)crtrll.x
 $(IN)asmstart.o : $(IN)asmstart.x
 #	$(CC) -c $(IN)asmstart.x
 
-$(IN)qlstart.o  :  $(IN)crt.x       $(IN)relocGST.x $(IN)relocLD.x \
-                   $(IN)proctype.x  $(IN)cache.x    $(IN)Cinit.x \
+$(IN)qlstart.o  :  $(IN)crt.x       $(IN)relocgst.x $(IN)relocld.x \
+                   $(IN)proctype.x  $(IN)cache.x    $(IN)cinit.x \
                    $(IN)crtjob.x    $(IN)crtdata.x 
 	$(CP) -f $(IN)crt.x $(IN)qlstart.x
 	$(AS) $(ASFLAGS) -DGST $(IN)qlstart.x -o $(IN)qlstart.o
@@ -762,7 +760,7 @@ ylist : slblist slbstart
 slblist: init
 	@$(SLB) -v -Lslblist.tmp $(C68OBJ) $(LIBOBJASM) $(LIBOBJ) $(STDIO)
 	tsort slblist.tmp >slblist
-	@$(RM) -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
+	@$(RM) -fv libc.a slblist.tmp wlist ylist
 
 slbstart : $(LIBSTART)
 	@$(SLB) -v -Lslbstart.tmp $(LIBSTART)
@@ -773,32 +771,6 @@ slbend : $(LIBEND)
 	@$(SLB) -v -Lslbend.tmp $(LIBEND)
 	tsort slbend.tmp >slbend
 	@$(RM) -fv slbend.tmp
-
-#
-#   RLL version of C library
-#   (contains subset of routines in full C library)
-#
-LIBOBJ_RLL= $(THINGS_RLL)   $(QVECT_RLL)    $(TRAP1_RLL)    $(TRAP2_RLL) \
-            $(TRAP3_RLL)    $(QPTR_RLL)     $(QMISC_RLL)    $(LATTICE_RLL) \
-            $(CTYPE_RLL)    $(GEN_RLL)      $(TIME_RLL)     $(SIGNAL) \
-            $(STDLIB_RLL)   $(PWD_RLL)      $(FCNTL_RLL)    $(DIRENT_RLL) \
-            $(UNISTD_RLL)   $(STRING_RLL)   $(STAT_RLL)     $(TERMIOS_RLL) \
-            $(MISC_RLL)     $(DEFAULT_RLL)  $(INIT_RLL)     $(C68OBJ_RLL)
-
-libc.rll : libc.a $(IN)libcrll.o wlist.rll ylist.rll
-	$(LD) -R -S $(IN)libcrll.o $(C68OBJ) $(LIBOBJ_RLL)
-
-slblist.rll:
-	@$(SLB) -v -Lslblist.tmp $(LIBOBJ_RLL)
-	tsort slblist.tmp >slblist.rll
-	@$(RM) -fv libc.a slblist.tmp wlist wlist.rll ylist ylist.rll
-
-wlist.rll : $(LIBOBJ_RLL)
-	@$(SLB) -vU -Wwlist.rll $(LIBOBJ_RLL)
-
-ylist.rll : $(LIBOBJ_RLL) 
-	@$(SLB) -v -Yylist.rll $(LIBOBJ_RLL)
-
 
 #
 #   The following have special rules so that they can be compiled
@@ -856,12 +828,11 @@ $(Q)isdirdev.o : $(Q)isdirdev.c
 #    $(AS) $(ASFLAGS) $*.s
 #    $(RM) $(RMFLAGS) $*.s
 
-.asm.o:
-ifdef QMAC_AS
-	$(QMAC_AS) --qmac --sroff $< -o $@
-else
-	$(MAC) $< -ERRORS $*.list -BIN $@ -NOWINDS
-endif
+AS68 ?= as68
+AS68_SROFF ?= $(AS68)
+
+reloc.o: reloc.s
+	$(AS68_SROFF) --sroff $< -o $@
 
 .hdr.h:
 	packhdr $< $@

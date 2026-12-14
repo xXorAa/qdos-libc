@@ -6,16 +6,16 @@
 ;
 ; Equivalent to c routines :-
 ;
-;   int sd_iarc( chanid_t chan, timeout_t timeout, 
+;   int sd_iarc( chanid_t chan, timeout_t timeout,
 ;                int x_start, int y_start, int x_end, int y_end, int angle)
 ;   int sd_ielipse( chanid_t chan, timeout_t timeout, int x_centre, y_centre,
 ;                   int eccentricity, int radius, int angle_of_rotation)
-;   int sd_igcur( chanid_t chan, timeout_t timeout, int vert_offset, 
+;   int sd_igcur( chanid_t chan, timeout_t timeout, int vert_offset,
 ;                   int horiz_offset, int x_pos, int y_pos )
-;   int sd_iline( chanid_t chan, timeout_t timeout, 
+;   int sd_iline( chanid_t chan, timeout_t timeout,
 ;                   int x_start, int y_start, int x_end, int y_end )
 ;   int sd_ipoint( chanid_t chan, timeout_t timeout, int x, int y)
-;   int sd_iscale( chanid_t chan, timeout_t timeout, int scale, 
+;   int sd_iscale( chanid_t chan, timeout_t timeout, int scale,
 ;                   int x_origin, y_origin)
 ;
 ;
@@ -127,4 +127,3 @@ loop:
     movem.l (a7)+,d3/d4/a2/a3   ; retrieve values
     unlk    a5
     rts
-

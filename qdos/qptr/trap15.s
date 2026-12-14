@@ -28,4 +28,3 @@ __Trap15:
         trap    #15
         movem.l (sp)+,d1-d7
         rts
-

@@ -1,11 +1,11 @@
 #
 /*
- *              s t r c p y
- *
- *  Copy a string
- *
- *  If CSTRING is not defined, then assembler version is used
- *   N.B. The assembler is not portable to other processor types,
+ ;              s t r c p y
+ ;
+ ;  Copy a string
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;   N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -58,4 +58,3 @@ strcpy1:
 #endif /* M68000 version */
 
 #endif
-

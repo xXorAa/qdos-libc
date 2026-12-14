@@ -9,4 +9,3 @@
 
 _strtoul:
     jmp     __Strtoul
-

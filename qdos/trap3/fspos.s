@@ -85,4 +85,3 @@ fin:
 err:
     movem.l (a7)+,d3/a2/a3       ; restore registers used
     rts
-

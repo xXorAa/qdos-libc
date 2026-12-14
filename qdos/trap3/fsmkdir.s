@@ -44,4 +44,3 @@ __iof_mkdr:
     trap    #3
     movem.l (a7)+,d3/a2/a3
     rts
-

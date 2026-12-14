@@ -29,4 +29,3 @@ __sms_exv:
     move.l  4(a7),d1    ; jobid
     trap    #1
     rts
-

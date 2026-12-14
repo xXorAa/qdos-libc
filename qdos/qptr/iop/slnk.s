@@ -48,4 +48,3 @@ __iop_slnk:
 OUT:
     movem.l (a7)+,d2-d3
     rts
-

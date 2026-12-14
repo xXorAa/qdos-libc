@@ -5,7 +5,7 @@
 ;  Startup code for C68 on the QL
 ;
 ; N.B. This file is expected to be passed through
-;      the C68 pre-processor to handle the 
+;      the C68 pre-processor to handle the
 ;      conditional expansions.
 ;
 ;  -DGST       should be define to get a version compatible
@@ -34,7 +34,7 @@
 ;                  part of the SMSQ code for the QXL card.
 ;
 ;  10 Nov 93 DJW - Corrected problem if d0 not cleared before doing program
-;    (v4.10)        relocation.  This caused Atari TT systems to crash!
+;    (v4.10)        relocation.  This caused Atari TT systems to crash;
 ;
 ;  31 Jan 94 DJW  - Added some new variables for use with signal handling
 ;    (v4.13)
@@ -44,7 +44,7 @@
 ;  04 Apr 94 DJW  - Added link to pull in default signal handling table
 ;                   and code.
 ;
-;  03 Sep 94 DJW  - Added the -DMINIMUM option to allow for the generation 
+;  03 Sep 94 DJW  - Added the -DMINIMUM option to allow for the generation
 ;                   of a startup module that has absolute minimal support.
 ;                   This will allow C68 to be used as a super assembler.
 ;                 - Removed definition of global variables that are not
@@ -89,7 +89,7 @@
 ;                   (part of changes to work with both LDv1 and LDv2 linkers)
 ;----------------------------------------------------------------------------
 
-    .text    
+    .text
 
 MT.INF   equ    $00
 MT.FRJOB equ    $05
@@ -103,12 +103,12 @@ MT.SUSJB equ    $08
 __progbase:
     bra     START(pc)           ; Jump past job header
 
-    dc.l    0                   ; filler to make up to 6 bytes
-    dc.w    $4AFB               ; jobe header flag at byte 6
+    .dc.l    0                   ; filler to make up to 6 bytes
+    .dc.w    $4AFB               ; jobe header flag at byte 6
 PROGNAME:
-    dc.w    6
-    dc.b    'C_PROG'
-    dc.b    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    .dc.w    6
+    .dc.b    'C_PROG'
+    .dc.b    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 
 #include    "creloc.x"
 #include    "crtjob.x"

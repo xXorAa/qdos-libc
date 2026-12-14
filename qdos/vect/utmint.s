@@ -32,4 +32,3 @@ __ut_wint:
     jsr     (a2)                ; ... and use it
     movem.l (a7)+,d2-d3/a2-a3   ; restore register variables
     rts
-

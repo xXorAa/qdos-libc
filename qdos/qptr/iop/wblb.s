@@ -5,7 +5,7 @@
 ;
 ; Equivalent to C routine:
 ;
-; int iop_wblb( chanid_t chid, timeout_t timeout, short x, short y, 
+; int iop_wblb( chanid_t chid, timeout_t timeout, short x, short y,
 ;                           struct blob *, struct pattern *);
 ;
 ; AMENDMENT HISTORY
@@ -46,4 +46,3 @@ __iop_wblb:
 
     movem.l (a7)+,d2/d3/a2
     rts
-

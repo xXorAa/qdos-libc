@@ -49,12 +49,12 @@
 
 ;----------------------------------------------------------------------------
 
-	.text	 
+	.text
 
 MT.INF	 equ	$00
 SMS.SSJB equ	$08
 ;
-;		Enter here 
+;		Enter here
 ;
 ;************************************************************************
 ;
@@ -68,8 +68,8 @@ __progbase:
 	bra 	START(pc)
 
 PROGNAME:
-	dc.w	6
-	dc.b	'CRESPR'
+	.dc.w	6
+	.dc.b	'CRESPR'
 
 
 #include "creloc.x"
@@ -77,7 +77,7 @@ PROGNAME:
 ;======================================================================
 ;  Start up user code
 ;  ~~~~~~~~~~~~~~~~~~
-;  Finally it is time to call the user code !
+;  Finally it is time to call the user code ;
 ;
 ;----------------------------------------------------------------------
 

@@ -13,8 +13,6 @@
 
     .globl  __CCX_option
 
-    dc.b    "_CCX"
+    .dc.b    "_CCX"
 __CCX_option:
-    dc.b    "t",0
-
-
+    .dc.b    "t",0

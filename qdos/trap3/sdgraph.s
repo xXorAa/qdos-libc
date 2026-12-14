@@ -11,29 +11,29 @@
 ;
 ; equivalent to c routines :-
 ;
-;   int sd_arc ( chanid_t chan, timeout_t timeout, 
+;   int sd_arc ( chanid_t chan, timeout_t timeout,
 ;                                   double x_start, double y_start,
 ;                                   double x_end, double y_end, double angle)
 ;   int sd_ielipse( chanid_t chan, timeout_t timeout,
-;                                   double x_centre, double y_centre, 
-;                                   double  eccentricity, double radius, 
+;                                   double x_centre, double y_centre,
+;                                   double  eccentricity, double radius,
 ;                                   double angle_of_rotation)
 ;   int sd_gcur ( chanid_t chan, timeout_t timeout,
-;                                   double vert_offset, double horiz_offset, 
+;                                   double vert_offset, double horiz_offset,
 ;                                   double x_pos, double y_pos )
-;   int sd_line( chanid_t chan, timeout_t timeout, 
-;                                   double x_start, double y_start, 
+;   int sd_line( chanid_t chan, timeout_t timeout,
+;                                   double x_start, double y_start,
 ;                                   double x_end, double y_end )
-;   int sd_point( chanid_t chan, timeout_t timeout, 
+;   int sd_point( chanid_t chan, timeout_t timeout,
 ;                                   double x, double y)
-;   int sd_iscale( chanid_t chan, timeout_t timeout, 
+;   int sd_iscale( chanid_t chan, timeout_t timeout,
 ;                                   double scale,
 ;                                   double x_origin,double y_origin)
 ;
 ;
 ; AMENDMENT HISTORY
 ; ~~~~~~~~~~~~~~~~~
-; 02/07/92  The copying of 'double' parameters was reversing them!
+; 02/07/92  The copying of 'double' parameters was reversing them;
 ;           (Problem report and fix by Anton Botsch)
 ; 15/08/92  Small optimisation when adding small value to stack.
 ;           (Richard Kettlewell)
@@ -150,4 +150,3 @@ loop:
     movem.l (a7)+,d3/d4/a2/a3   ; retrieve values
     unlk    a5
     rts
-

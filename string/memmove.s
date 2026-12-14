@@ -9,4 +9,3 @@
 
 _memmove:
     jmp     __MemMove
-

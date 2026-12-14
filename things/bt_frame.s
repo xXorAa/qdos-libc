@@ -72,8 +72,8 @@ sms.fthg equ    $29
 
 err.nimp equ    -19
 
-bt_name: dc.w  12
-         dc.b  'Button Frame'
+bt_name: .dc.w  12
+         .dc.b  'Button Frame'
 
 ;+++
 ;
@@ -86,7 +86,7 @@ bt_name: dc.w  12
 ; returns 0 OK, -ve QDOS error
 ;
 ; struct swdef
-; {  
+; {
 ;    short xsize;    /* X size */
 ;    short ysize;
 ;    short xorg;     /* X origin */          ----- origin is set
@@ -239,7 +239,7 @@ btff_exit:
 
     .globl  __btf_use
 
-__btf_use:    
+__btf_use:
         movem.l d3/d7/a0/a2,-(sp)
         move.l  a0,-(sp)
         bsr     btf_look                 ; find thing
@@ -271,11 +271,11 @@ btf_look:
         moveq   #sms.info,d0             ; get system variables
         trap    #1
         move.l  sys_thgl(a0),d1          ; this is the Thing list
-        beq     btf_nf                   ; empty list, very bad!
+        beq     btf_nf                   ; empty list, very bad;
         move.l  d1,a0
 btf_lp:
         move.l  (a0),d1                  ; get next list entry
-        beq     btf_found                ; end of list? Here should be THING!
+        beq     btf_found                ; end of list? Here should be THING;
         move.l  d1,a0                    ; next link
         bra     btf_lp
 btf_found:

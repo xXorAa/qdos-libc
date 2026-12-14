@@ -5,7 +5,7 @@
 ;
 ; Equivalent to C routine:
 ;
-; int iop_spry( chanid_t chid, timeout_t timeout, short x, short y, 
+; int iop_spry( chanid_t chid, timeout_t timeout, short x, short y,
 ;                           struct blob *, struct pattern *, long no_pixels)
 ;
 ;                   18               1C
@@ -42,4 +42,3 @@ __iop_spry:
 
     movem.l (sp)+,d2/d3/a2
     rts
-

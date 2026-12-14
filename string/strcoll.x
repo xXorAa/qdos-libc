@@ -1,13 +1,13 @@
 #
 /*
- * strcoll.c
- *
- * Compares the strings s1 and s2 in light of the current locale setting 
- * WARNING: This is a bogus implementation, since I have no idea what
- *          ANSI is prattling about with respect to locale.
- *
- *  If CSTRING is not defined, then assembler version is used
- *   N.B. The assembler is not portable to other processor types,
+ ; strcoll.c
+ ;
+ ; Compares the strings s1 and s2 in light of the current locale setting
+ ; WARNING: This is a bogus implementation, since I have no idea what
+ ;          ANSI is prattling about with respect to locale.
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;   N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -50,4 +50,3 @@ _strcoll:
 #endif /* TARGET == M68000 */
 
 #endif
-

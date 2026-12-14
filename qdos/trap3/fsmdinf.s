@@ -3,7 +3,7 @@
 ;
 ; routine to return info on a medium.
 ; equal to C call
-;   int fs_mdinf( chanid_t chan, timeout_t timeout, char *medname, 
+;   int fs_mdinf( chanid_t chan, timeout_t timeout, char *medname,
 ;                   short *unusecs, short *goodsecs )
 ;
 ; AMENDMENT HISTORY
@@ -52,4 +52,3 @@ __iof_mdinf:
 fin:
     movem.l (a7)+,d2/d3/a2/a3   ; restore saved registers
     rts
-

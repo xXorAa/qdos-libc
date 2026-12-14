@@ -57,4 +57,3 @@ __wm_chwin:
 wcw_exit:
         movem.l (sp)+,d2/d4/d7/a4
         rts
-

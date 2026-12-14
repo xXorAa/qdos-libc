@@ -74,4 +74,3 @@ wmd_draw:
         move.l  (sp)+,a2                ; restore register variable
 wmd_rts:
         rts
-

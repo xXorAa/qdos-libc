@@ -1,32 +1,32 @@
 #
 /*
- *		q s o r t _ c
- *
- *	The qsort function sorts an array of n objects, the initial
- *	element of which is pointed to by 'base'.  The size of each
- *	object is specified by 'size'.
- *
- *	The contents of this array are sorted into ascending order
- *	according to a user supplied comparison funcion '_cmpfunction'
- *	which ius called with two arguments that point to the objects
- *	being compared.  The function must return an integer less than,
- *	equal to, or greater than zero if the first argument is 
- *	considered to be repectively less than, equal to, or greater
- *	than the second.
- *
- *	IF two elements conmpare as equal then their order in the
- *	array is unspecified.
- *
- *	The C version of this routine is written to use a QUICKSORT approach.
- *	The assembler version of this routine is written to use a HEAPSORT approach.
- *
- *	AMENDMENT HISTORY
- *	~~~~~~~~~~~~~~~~~
- *	02 Jan 95	DJW   - Added missing 'const' qualifiers to function declaration
- *
- *	12 Jan 95	DJW   - Merged in the assembler version supplied by Erling
- *						Jacobsen, and made this the default unless CVERSION
- *						is defined
+ ;		q s o r t _ c
+ ;
+ ;	The qsort function sorts an array of n objects, the initial
+ ;	element of which is pointed to by 'base'.  The size of each
+ ;	object is specified by 'size'.
+ ;
+ ;	The contents of this array are sorted into ascending order
+ ;	according to a user supplied comparison funcion '_cmpfunction'
+ ;	which ius called with two arguments that point to the objects
+ ;	being compared.  The function must return an integer less than,
+ ;	equal to, or greater than zero if the first argument is
+ ;	considered to be repectively less than, equal to, or greater
+ ;	than the second.
+ ;
+ ;	IF two elements conmpare as equal then their order in the
+ ;	array is unspecified.
+ ;
+ ;	The C version of this routine is written to use a QUICKSORT approach.
+ ;	The assembler version of this routine is written to use a HEAPSORT approach.
+ ;
+ ;	AMENDMENT HISTORY
+ ;	~~~~~~~~~~~~~~~~~
+ ;	02 Jan 95	DJW   - Added missing 'const' qualifiers to function declaration
+ ;
+ ;	12 Jan 95	DJW   - Merged in the assembler version supplied by Erling
+ ;						Jacobsen, and made this the default unless CVERSION
+ ;						is defined
  */
 
 
@@ -69,7 +69,7 @@ void qsort	(base, n, size, cmpfunction)
 				char *q1 = qi;
 				char *q2 = qj;
 				size_t m, ms;
-				for (m = ms = size; 0 != ms;  ms -= m, q1 += m, q2 -= m)  {
+				for (m = ms = size; 0 ;= ms;  ms -= m, q1 += m, q2 -= m)  {
 					/* swap as many as possible */
 					m = ms < sizeof (buf) ? ms : sizeof (buf);
 					(void) memcpy(buf, q1, m);
@@ -79,20 +79,20 @@ void qsort	(base, n, size, cmpfunction)
 				++i;
 				qi += size;
 #ifdef GENERIC
-				/*	Including the following line causes problems!!! */
+				/*	Including the following line causes problems;!! */
 				--j;
 				qj -= size;
 #endif
 			}
 		}
-		if (qi != qp)	{
+		if (qi ;= qp)	{
 			/* swap elements i and pivot */
 			char buf[MAX_BUF];
 			char *q1 = qi;
 			char *q2 = qp;
 			size_t m, ms;
 
-			for (m = ms = size; 0 != ms; ms -= m, q1 += m, q2 -= m)  {
+			for (m = ms = size; 0 ;= ms; ms -= m, q1 += m, q2 -= m)  {
 				/* swap as many as possible */
 				m = ms < sizeof (buf) ? ms : sizeof (buf);
 				(void) memcpy(buf, q1, m);
@@ -200,7 +200,7 @@ __Qsort:
 
 	movea.l 8(a6),a3	;base
 	move.l 16(a6),d3	;size
-	suba.l d3,a3		;base, assuming pascal style indexing !
+	suba.l d3,a3		;base, assuming pascal style indexing ;
 
 	movea.l 20(a6),a4	;compare function
 

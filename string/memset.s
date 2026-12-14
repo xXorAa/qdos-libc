@@ -9,4 +9,3 @@
 
 _memset:
     jmp     __MemSet
-

@@ -117,4 +117,3 @@ io_queue:
 fin:
     movem.l (a7)+,d2-d3/a2-a3   ; restore potentially corrupted registers
     rts
-

@@ -25,4 +25,3 @@ _getpid:
 _setpgrp:
     move.l  __Jobid,d0
     rts
-

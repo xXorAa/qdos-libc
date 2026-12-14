@@ -33,4 +33,3 @@ __sms_comm:
     move.l  0+4(a7),d1      ; baud rate
     trap    #1
     rts
-

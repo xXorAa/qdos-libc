@@ -17,7 +17,4 @@
 
     .globl  LIBMALLOC_VER
 
-LIBMALLOC_VER:   
-
-
-
+LIBMALLOC_VER:

@@ -43,7 +43,7 @@
 ;                       to user mode
 ;
 ;   13 Jul 98   DJW   - Added new entry point __superend.  This is to allow
-;                       this routine to be used in contexts for which 
+;                       this routine to be used in contexts for which
 ;                       checking signals on return to user mode is not
 ;                       appropriate
 ;
@@ -73,7 +73,7 @@ __superend:
     bra     usercont
 
 ;   Exit supervisor mode checking signals
-__user:                 ; return to previous mode (!)
+__user:                 ; return to previous mode (;)
     lea     __SigCheck,a0   ; Routine to check for oustanding signals
 
 usercont:
@@ -90,4 +90,3 @@ usercont:
 
 userrts:
     rts
-

@@ -56,4 +56,3 @@ __iop_pinf:
 fin:
     movem.l (a7)+,d3
     rts
-

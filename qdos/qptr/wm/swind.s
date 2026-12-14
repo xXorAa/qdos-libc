@@ -1,7 +1,7 @@
 ;
 ;       w m _ s w i n d
 ;
-; C68 library routine to do WM_SWINF / SWLIT / SWAPP 
+; C68 library routine to do WM_SWINF / SWLIT / SWAPP
 ;
 ;   wm_swapp        Set window to application window.
 ;   wm_swinf        Set window to information window.
@@ -65,4 +65,3 @@ wms_comm:
 wms_rts:
         movem.l (sp)+,d2/a4
         rts
-

@@ -31,4 +31,3 @@ __mem_list:
     jsr     (a2)                ; ... and use it
     move.l  (a7)+,a2            ; restore register variable
     rts
-

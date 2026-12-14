@@ -34,32 +34,32 @@
 ;   passed to the program that completes the C initialisation.
 
 ARGC:
-    dc.l    2
+    .dc.l    2
 ARGV:                       ; Pointer to arguments
-    dc.l    ARGV_VECT
+    .dc.l    ARGV_VECT
 ARGV_VECT:
-    dc.l    PROGNAME
+    .dc.l    PROGNAME
     .globl  __SPorig
 __SPorig:
-    dc.l    0               ; Value of original stack pointer
-    dc.l    0
+    .dc.l    0               ; Value of original stack pointer
+    .dc.l    0
 
 ;
 ;   The following table is used to pull in identity strings from
 ;   any standard libraries that are linked in by this code.
 
 LIBTAB:
-    dc.l    LIBC_VER
-    dc.l    LIBM_VER
-    dc.l    LIBDEBUG_VER
-    dc.l    LIBCURSES_VER
-    dc.l    LIBMALLOC_VER
-    dc.l    LIBVT_VER
-    dc.l    LIBLIST_VER
-    dc.l    LIBSROFF_VER
-    dc.l    LIBRLL_VER
-    dc.l    LIBSOCKET_VER
-    dc.l    __CCX_option            ; Pulls in setting of the X? option to CC
+    .dc.l    LIBC_VER
+    .dc.l    LIBM_VER
+    .dc.l    LIBDEBUG_VER
+    .dc.l    LIBCURSES_VER
+    .dc.l    LIBMALLOC_VER
+    .dc.l    LIBVT_VER
+    .dc.l    LIBLIST_VER
+    .dc.l    LIBSROFF_VER
+    .dc.l    LIBRLL_VER
+    .dc.l    LIBSOCKET_VER
+    .dc.l    __CCX_option            ; Pulls in setting of the X? option to CC
 
    .bss
 
@@ -110,7 +110,7 @@ __oserr:
 
     .globl  __environ
 __environ:
-    dc.l    0               ; Environment array pointer
+    .dc.l    0               ; Environment array pointer
 
     .globl  __VENV
 __VENV:

@@ -47,4 +47,3 @@ __sms_alhp:
 fin:
     movem.l (a7)+,d2-d3/a2-a3/a6 ; unstack register variables
     rts
-

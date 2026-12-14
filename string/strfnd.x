@@ -1,35 +1,35 @@
 #
 /*
- *          s t r f n d
- *
- *
- *  Find position of string1 inside string2, case dependant
- *  (for case dependant version use strfind() which is a Unix
- *  compatible routine defined in libgen.h).
- *
- *  C Syntax:
- *          int     strfnd (const char * string1,
- *                          const char * string2)
- *
- *  Returns:
- *      -1      no match
- *      other   position of string1 in string2
- *
- * AMENDMENT HISTORY
- * ~~~~~~~~~~~~~~~~~
- *  03 Oct 93   DJW   - Changed to use pointer arithmetic in place of array
- *                      arithmetic for improved performance/size.
- *
- *  21 Jun 94   DJW   - Casts added to correctly handle characters with
- *                      internal values above 127.
- *
- *  25 Jan 95   DJW   - Added 'const' keywords to parameter definitions
- *
- *  20 Dec 96   DJW   - Removed option for case dependant matching - that
- *                      is now handled by the Unix compatible strfind() routine.
- *  20 may 97   DJW   - Switched to using assembler version by default
- *                      (based on code provided by Phil Borman).
- *                      Added option to generate test program if TESTING defined.
+ ;          s t r f n d
+ ;
+ ;
+ ;  Find position of string1 inside string2, case dependant
+ ;  (for case dependant version use strfind() which is a Unix
+ ;  compatible routine defined in libgen.h).
+ ;
+ ;  C Syntax:
+ ;          int     strfnd (const char * string1,
+ ;                          const char * string2)
+ ;
+ ;  Returns:
+ ;      -1      no match
+ ;      other   position of string1 in string2
+ ;
+ ; AMENDMENT HISTORY
+ ; ~~~~~~~~~~~~~~~~~
+ ;  03 Oct 93   DJW   - Changed to use pointer arithmetic in place of array
+ ;                      arithmetic for improved performance/size.
+ ;
+ ;  21 Jun 94   DJW   - Casts added to correctly handle characters with
+ ;                      internal values above 127.
+ ;
+ ;  25 Jan 95   DJW   - Added 'const' keywords to parameter definitions
+ ;
+ ;  20 Dec 96   DJW   - Removed option for case dependant matching - that
+ ;                      is now handled by the Unix compatible strfind() routine.
+ ;  20 may 97   DJW   - Switched to using assembler version by default
+ ;                      (based on code provided by Phil Borman).
+ ;                      Added option to generate test program if TESTING defined.
  */
 
 #ifdef TESTING
@@ -38,7 +38,7 @@
 #include <string.h>
 
 /*
- *  List of inputs and expected result
+ ;  List of inputs and expected result
  */
 struct TESTDATA {
         char *  string1;
@@ -67,7 +67,7 @@ int main (argc, argv)
     printf ("%-15s %-15s %-10s %-10s\n", "string1", "string2", "return", "result");
     printf ("%-15s %-15s %-10s %-10s\n", "-------", "-------", "------", "------");
 
-    for (pTestData = TestData ; pTestData->result != -99 ; pTestData++)
+    for (pTestData = TestData ; pTestData->result ;= -99 ; pTestData++)
     {
         int result;
 
@@ -81,8 +81,8 @@ int main (argc, argv)
 #else /* TESTING */
 
 /*
- *  If CSTRING is not defined, then assembler version is used.
- *  N.B.  Not portable to other processor types or other pointer sizes
+ ;  If CSTRING is not defined, then assembler version is used.
+ ;  N.B.  Not portable to other processor types or other pointer sizes
  */
 
 #ifdef CSTRING
@@ -99,23 +99,23 @@ int strfnd _LIB_F3_(const char *,   s1, \
     const char    *p1;
     const char    *p2;
 
-    for( p = s2; *p; p++) 
+    for( p = s2; *p; p++)
     {
-        for (p1=s1, p2=p ; *p1 && *p2 ; p1++, p2++) 
+        for (p1=s1, p2=p ; *p1 && *p2 ; p1++, p2++)
         {
-            if (tolower((unsigned char)*p1) != tolower((unsigned char)*p2)) 
+            if (tolower((unsigned char)*p1) ;= tolower((unsigned char)*p2))
             {
                 break;
             }
         }
         /*
-         *  If end of string1 reached - we have a match
+         ;  If end of string1 reached - we have a match
          */
-        if( *p1 == '\0') 
+        if( *p1 == '\0')
         {
             return (int)(p - s2);
         }
-    }           
+    }
     return -1;
 }
 

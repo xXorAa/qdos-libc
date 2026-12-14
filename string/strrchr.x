@@ -1,15 +1,15 @@
 #
 /*
- *      s t r r c h r
- *     ( r i n d e x )
- *
- * strrchr() = ANSI form.    rindex() = BSD form.
- *
- * Return a pointer to the last occurance of <symbol> in <string>.
- * NULL is returned if <symbol> is not found.
- *
- *  If CSTRING is not defined, then assembler version is used.
- *  N.B.  Not portable to other processor types or other pointer sizes
+ ;      s t r r c h r
+ ;     ( r i n d e x )
+ ;
+ ; strrchr() = ANSI form.    rindex() = BSD form.
+ ;
+ ; Return a pointer to the last occurance of <symbol> in <string>.
+ ; NULL is returned if <symbol> is not found.
+ ;
+ ;  If CSTRING is not defined, then assembler version is used.
+ ;  N.B.  Not portable to other processor types or other pointer sizes
  */
 
 #ifdef CSTRING
@@ -24,7 +24,7 @@ char charwanted;
   char *place;
 
   place = (char *) NULL;
-  for (scan = s; *scan != '\0'; scan++)
+  for (scan = s; *scan ;= '\0'; scan++)
     if (*scan == charwanted) place = scan;
   if (charwanted == '\0') return ((char *) scan);
   return((char *) place);
@@ -56,7 +56,7 @@ char charwanted;
 _strrchr:
 _rindex:
     move.l  4(a7),a0
-    MOVE_   8(a7),d0 
+    MOVE_   8(a7),d0
     move.l  a0,a1
 strrchr1:
     tst.b   (a0)+
@@ -74,4 +74,3 @@ strrchr3:
 #endif /* TARGET == M68000 */
 
 #endif
-

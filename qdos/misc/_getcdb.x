@@ -60,4 +60,3 @@ fin:
 seterror:
     moveq   #ERR_NO,d0                  ; set error return
     bra     fin                         ; ... and then exit
-

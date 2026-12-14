@@ -9,7 +9,7 @@
 ;   AMENDMENT HISTORY
 ;   ~~~~~~~~~~~~~~~~~
 ;   10 May 1998  DJW  - Instead of switching caches off, we now simply
-;                       flush them.  This should be all that is required!
+;                       flush them.  This should be all that is required;
 ;   12 May 1998  DJW  - Made CACHEFLUSH self-contained in that it preserves
 ;                       all registers and makes not assumptions about the
 ;                       registers on entry.  This makes it easier to call
@@ -18,7 +18,7 @@
 ;                       instead of re-reading system variable
 ;   07 Oct 1998  DJW  - Fixed problem for 68030 - a test was wrong meaning
 ;                       that the 68040 path was inadvertently taken.
-;   31 Oct 1998  DJW  - Previous fix could also send 68040 down 68030 path!
+;   31 Oct 1998  DJW  - Previous fix could also send 68040 down 68030 path;
 ;                       Reworked to stop doing this.
 ;-------------------------------------------------------------------------
 
@@ -55,9 +55,9 @@ SY.68040  equ   $40
 ;  Cache flush    (68030, 68040 and 68060)
 ;
 ;  For processors with caching this will flush the cache.  Used both
-;  before and after we do the program relocation.   Whether this is 
+;  before and after we do the program relocation.   Whether this is
 ;  strictly speaking necessary is depends on exactly what type of caching
-;  is in use, (but it is better to be safe than sorry!).
+;  is in use, (but it is better to be safe than sorry;).
 ;
 ;  The code for disabling caching in the QXL uses some system variables
 ;  to control this cacheing.   These are actually ignored here so that
@@ -86,19 +86,19 @@ __CacheFlush:
 ;   to both push and then invalidate cache contents.
 
 CACHEFLUSH_040:
-    dc.w    $f4f8
+    .dc.w    $f4f8
 ;   CPUSHA BC                   ; Push and Invalidate both caches
     bra     CACHEFLUSH_END      ; ... and exit
 
 ;   On the 68030 we use bits in the CACR to invalidate cache lines
 
 CACHEFLUSH_030:
-    dc.l    $4e7a0002
+    .dc.l    $4e7a0002
 ;   MOVEC   CACR,d0             ; read current CACR reg
     move.l  #$00000808,d1       ; Set bits to clear caches
-    dc.l    $4e7b1002
+    .dc.l    $4e7b1002
 ;   MOVEC   D1,CACR             ; Clear caches
-    dc.l    $4e7b0002           
+    .dc.l    $4e7b0002
 ;   MOVEC   d0,CACR             ; Reset CACR back to original value
 
 CACHEFLUSH_END:

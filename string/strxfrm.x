@@ -1,14 +1,14 @@
 #
 /*
- *  strxfrm.c
- *
- * Transforms s2 into s1.  The effect is to make strcmp() act on the
- * transformed strings exactly as strcoll() does on original strings.
- * WARNING: This is a bogus implementation, since I have no idea what
- *          ANSI is prattling about with respect to locale.
- *
- *  If CSTRING is not defined, then assembler version is used
- *   N.B. The assembler is not portable to other processor types,
+ ;  strxfrm.c
+ ;
+ ; Transforms s2 into s1.  The effect is to make strcmp() act on the
+ ; transformed strings exactly as strcoll() does on original strings.
+ ; WARNING: This is a bogus implementation, since I have no idea what
+ ;          ANSI is prattling about with respect to locale.
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;   N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -60,4 +60,3 @@ _strxfrm:
     rts
 #endif /* TARGET == M68000 */
 #endif
-

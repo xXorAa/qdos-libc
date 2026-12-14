@@ -31,9 +31,9 @@ _jcall:
 movem.l d2-d4/d7/a2/a3,-(sp)
 stk_func equ    $1c
 stk_jnam equ    $20
-stk_prio equ    $24      
+stk_prio equ    $24
 stk_data equ    $28
-stk_npar equ    $2c      
+stk_npar equ    $2c
 stk_parm equ    $30
 
         move.l  stk_jnam(a7),a0          ; first we count that characters
@@ -106,7 +106,7 @@ jc_njob:
 
 
 jc_header: jmp  jc_wrapper                ; jump to wrapper
-        dc.w   $4afb
+        .dc.w   $4afb
 
 
 jc_wrapper:
@@ -116,4 +116,3 @@ jc_die:
         moveq   #sms.myjb,d1
         moveq   #0,d3
         trap    #1                       ; then die
-

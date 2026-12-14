@@ -61,7 +61,7 @@ bigger23:
 
 nbigger:
     move.l  d1,d0           ; restore i
-    and.l   #$40000000,d0   ; if(!(i & 0x40000000))
+    and.l   #$40000000,d0   ; if(;(i & 0x40000000))
     bne     outloop         ; bit is set, no more shifts
     lsl.l   #1,d1           ; shift copy of i
     addq.l  #1,d3           ; increment shift count
@@ -105,4 +105,3 @@ zeroval:
     move.w  d2,(a0)+        ; zero exponent
     move.l  d2,(a0)         ; zero mantissa
     bra     fin
-

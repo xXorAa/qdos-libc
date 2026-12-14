@@ -53,8 +53,8 @@ loop:
     move.l  CHN_OPEN(a2),a4 ; get address of open routine
     jsr     (a4)            ; try open
     movem.l (a7)+,d1-d7/a1-a6 ; restore saved registers after open call
-    tst.l   d0              ; did open work ? 
-    beq     did_open        ; ... channel did open - must shut it now!
+    tst.l   d0              ; did open work ?
+    beq     did_open        ; ... channel did open - must shut it now;
     cmp.w   #ERR_NF,d0      ; was error "not found"
     bne     quit            ; return if any other error
     move.l  (a2),a2         ; get next link
@@ -66,7 +66,7 @@ quit:
     movem.l (a7)+,d3/a2/a6  ; restore corrupted registers
     rts
 
-;   what to do if channel was opened - close it quick !
+;   what to do if channel was opened - close it quick ;
 ;   Registers smashed by Close routine should be D0-D3 and A0-A3
 ;   However we save the others as some versions of Minerva smash them.
 
@@ -79,4 +79,3 @@ did_open:
     movem.l (a7)+,d1-d7/a1-a6 ; restore registers
     moveq   #0,d0             ; set for good reply
     bra     quit              ; ... and go to exit
-

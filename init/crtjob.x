@@ -58,7 +58,7 @@ ENDUDATA:
 ;=======================================================================
 ;  Complete Programmers Environment
 ;  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-;  Finish setting up the program enviroment at the C level in 
+;  Finish setting up the program enviroment at the C level in
 ;  preperation for passing controlto the users 'main' module.
 ;
 ;  This involves:
@@ -88,7 +88,7 @@ ENDUDATA:
 ;======================================================================
 ;  Start up user code
 ;  ~~~~~~~~~~~~~~~~~~
-;  Finally it is time to call the user program !
+;  Finally it is time to call the user program ;
 ;
 ;  If we get control back, then this means that the user left main()
 ;  via a return rather than an exit() call, so we need to do this
@@ -119,4 +119,3 @@ ABORT:
     moveq   #SMS.FRJB,d0    ; Force remove job
     trap    #1              ; ... and do it
     bra     ABORT           ; ... should not return but jsut in case
-

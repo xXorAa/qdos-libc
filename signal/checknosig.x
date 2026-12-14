@@ -11,5 +11,3 @@
 __CheckSig:
     move.l  #0,d0
     rts
-
-

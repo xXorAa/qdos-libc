@@ -5,7 +5,7 @@
 ; Written so that an in situ conversion will work
 ; successfully ( QL strings are shorter than C ones).
 ;
-; Equivalent to C routine 
+; Equivalent to C routine
 ;       char *qlstr_to_c( char *cstr, struct QLSTR * qls)
 ;
 ; Return value:
@@ -34,4 +34,3 @@ joinloop:
 
     clr.b   (a1)        ; terminate string properly
     rts                 ; exit (correct address already in D0
-

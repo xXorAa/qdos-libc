@@ -9,4 +9,3 @@
 
 _strcat:
     jmp     __StrCat
-

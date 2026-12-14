@@ -17,9 +17,10 @@ DEFINES = -DHW_FPU -DACK -DQDOS
 
 CPPFLAGS =
 
-AS = cc -c
+AS68 ?= as68
+AS = $(AS68)
 CC = cc -c $(DEFINES)
-AR = ar
+AR = m68k-unknown-qdos-ar
 LIB = /usr/lib
 CCFLAGS =
 LDFLAGS = -ms
@@ -30,10 +31,10 @@ LIBS = -lm
 #   Values for use on QDOS
 S=_
 CCFLAGS= -Qmaxerr=1
-AR=slb
+ARFLAGS = --target=elf32-m68k rcs
 #----------------------------------------------------------
 #   Values for use on LINUX
-# S=.               AR=slb
+# S=.
 #----------------------------------------------------------
 
 .SUFFIXES : $(S)x $(S)o $(S)h
@@ -121,7 +122,7 @@ all : $(OBJ)
 #   Default rules
 #
 $(S)x$(S)o:
-    $(CC) $(CPPFLAGS) $(ASFLAGS) $*$(S)x
+    $(AS) $(ASFLAGS) -o $*$(S)o $*$(S)x
 
 # $(S)s$(S)o :
 # 	$(AS) $<

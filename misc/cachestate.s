@@ -1,23 +1,23 @@
 /*
- *  c a c h e s t a t e
- *
- *  Routine to return the status of the cache register.
- *
- *  Equivalent to C function:
- *
- *      long  cache_state (void)
- *
- *  Returns:
- *          -1      Processor does not support cacheing (i.e. less than 68030)
- *
- *          other   Value of the CACR.
- *                  The interpretation of this is processor dependant
- *
- *  AMENDMENT HISTORY
- *  ~~~~~~~~~~~~~~~~~
- *  17 Nov 93   DJW   - First version
- *
- *  21 Jul 98   DJW   - Changed to use _super() and _superend() routines.
+ ;  c a c h e s t a t e
+ ;
+ ;  Routine to return the status of the cache register.
+ ;
+ ;  Equivalent to C function:
+ ;
+ ;      long  cache_state (void)
+ ;
+ ;  Returns:
+ ;          -1      Processor does not support cacheing (i.e. less than 68030)
+ ;
+ ;          other   Value of the CACR.
+ ;                  The interpretation of this is processor dependant
+ ;
+ ;  AMENDMENT HISTORY
+ ;  ~~~~~~~~~~~~~~~~~
+ ;  17 Nov 93   DJW   - First version
+ ;
+ ;  21 Jul 98   DJW   - Changed to use _super() and _superend() routines.
  */
     .text
     .even
@@ -32,9 +32,8 @@ _cache_state:
     bmi     fin                 ; ... NO, then give up
 
     jsr     __super             ; go into supervisor mode
-    dc.l    $4e7a0002
+    .dc.l    $4e7a0002
 ;   MOVEC   CACR,d0             ; get current CACR reg into d0
     jsr     __superend          ; back to user mode (d0 NOT smashed)
 fin:
     rts
-

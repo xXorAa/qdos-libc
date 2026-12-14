@@ -4,7 +4,7 @@
 ; routine to do edited line call. this is complicated - see definition
 ; best used by fdedit(). equivalent to c routine
 ;
-;   int io_edlin( chanid_t chan, timeout_t timeout, char **cptr, short bufsize, 
+;   int io_edlin( chanid_t chan, timeout_t timeout, char **cptr, short bufsize,
 ;                           short crnt_offset, short *crnt_linelen)
 ;
 ; returns QDSO error code.
@@ -51,4 +51,3 @@ __iof_elin:
     move.l  a1,(a3)             ; pointer to byte past end of line
     movem.l (a7)+,d2/d3/a2/a3   ; restore saved registers
     rts
-

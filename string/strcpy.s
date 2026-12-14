@@ -9,4 +9,3 @@
 
 _strcpy:
     jmp     __StrCpy
-

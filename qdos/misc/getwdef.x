@@ -55,4 +55,3 @@ __getwdef:
 
     movem.l (a7)+,d2-d4/a2-a4
     rts
-

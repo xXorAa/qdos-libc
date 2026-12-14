@@ -6,8 +6,8 @@
 ;
 ;   jobid_t mt_activ( jobid_t jobid, unsigned char priority, timeout_t timeout)
 ;
-; returns either error code from starting job (if timeout was 0) with 
-; with _oserr equal to returned error, or error code from new job 
+; returns either error code from starting job (if timeout was 0) with
+; with _oserr equal to returned error, or error code from new job
 ; (if timeout = -1) with _oserr = 0 to signify this is not an error
 ; in this job
 ;
@@ -22,7 +22,7 @@
 ;                       in documentation accordingly.
 ;
 ;   06 Nov 93   DJW   - Added underscore to entry point names
-;                     - Allow for fact that parameters of type 'char' and 
+;                     - Allow for fact that parameters of type 'char' and
 ;                       'short' are now passed as 2 bytes and not 4 bytes
 ;
 ;   24 Jan 94   DJW   - Added (yet another) underscore to entry point names
@@ -46,4 +46,3 @@ __sms_acjb:
     trap    #1
     movem.l (a7)+,d2/d3/a2/a3
     rts
-

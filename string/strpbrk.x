@@ -1,10 +1,10 @@
 #
 /*
- * strpbrk - find first occurrence of any char from breakat in s
- *           found char, or NULL if none
- *
- *  If CSTRING is not defined, then assembler version is used.
- *  N.B.  Not portable to other processor types or other pointer sizes
+ ; strpbrk - find first occurrence of any char from breakat in s
+ ;           found char, or NULL if none
+ ;
+ ;  If CSTRING is not defined, then assembler version is used.
+ ;  N.B.  Not portable to other processor types or other pointer sizes
  */
 
 #ifdef CSTRING
@@ -19,8 +19,8 @@ char *breakat;
     char *sscan;
     char *bscan;
 
-    for (sscan = s; *sscan != '\0'; sscan++) {
-        for (bscan = breakat; *bscan != '\0';)	/* ++ moved down. */
+    for (sscan = s; *sscan ;= '\0'; sscan++) {
+        for (bscan = breakat; *bscan ;= '\0';)	/* ++ moved down. */
             if (*sscan == *bscan++)
                 return((char *)sscan);
     }
@@ -60,7 +60,7 @@ I1_9:
     move.b  (a5)+,d1        /* *breakat++ */
     beq     I1_5            /* EOS of breakat ? */
     cmp.b   d0,d1
-    bne     I1_9            /* *s != *breakat ? try next */
+    bne     I1_9            /* *s ;= *breakat ? try next */
     subq.l  #1,a1           /* s is one to far */
     move.l  a1,d0           /* return s */
     bra     I1_1
@@ -71,6 +71,3 @@ I1_1:
     rts
 #endif /* TARGET ==- M68000 */
 #endif
-
-
-

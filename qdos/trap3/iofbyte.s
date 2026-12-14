@@ -38,4 +38,3 @@ __iob_fbyt:
     move.b  d1,(a0)             ; store byte
     movem.l (a7)+,d3/a2/a3      ; unstack reg
     rts
-

@@ -1,5 +1,5 @@
 ;
-;    m e m c p y 
+;    m e m c p y
 ;
 ;   Dummy wrapper as part of implementing name hiding
 ;   within the C68 libraries.
@@ -9,4 +9,3 @@
 
 _memcpy:
     jmp     __MemCpy
-

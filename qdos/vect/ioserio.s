@@ -50,5 +50,3 @@ cont:
     move.l  a1,(a2)
     movem.l (a7)+,d2-d3/a2-a3   ; restore register variables
     rts
-
-

@@ -1,11 +1,11 @@
 #
 /*
- * strncmp - compare at most n characters of string s1 to s2
- *
- * <0 for <, 0 for ==, >0 for >
- *
- *  If CSTRING is not defined, then assembler version is used.
- *  N.B.  Not portable to other processor types or other pointer sizes
+ ; strncmp - compare at most n characters of string s1 to s2
+ ;
+ ; <0 for <, 0 for ==, >0 for >
+ ;
+ ;  If CSTRING is not defined, then assembler version is used.
+ ;  N.B.  Not portable to other processor types or other pointer sizes
  */
 
 #ifdef CSTRING
@@ -32,9 +32,9 @@ size_t n;
         return(0);
 
     /*
-     * The following case analysis is necessary so that characters
-     * which look negative collate low against normal characters but
-     * high against the end-of-string NUL.
+     ; The following case analysis is necessary so that characters
+     ; which look negative collate low against normal characters but
+     ; high against the end-of-string NUL.
      */
     if (c1 == c2)
         return(0);
@@ -57,7 +57,7 @@ size_t n;
 ;   07 Nov 93   DJW   - Added underscore to entry point
 ;
 ;   28 Aug 94   DJW   - Made changes to treat string as unsigned char as
-;                       required by the ANSI standard.  This had the 
+;                       required by the ANSI standard.  This had the
 ;                       desireable effect of shortening the code
 
 #include    <limits.h>
@@ -97,5 +97,3 @@ I1_1:
 #endif /* TARGET == M68000 */
 
 #endif
-
-

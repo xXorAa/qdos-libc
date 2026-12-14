@@ -214,7 +214,7 @@ l5: cmpi.l	#-1,(a0)
 	addq.l	#8,a0
 	bra l5
 
-notf:							;nothing in table!
+notf:							;nothing in table;
 	move.w	d7,sr
 	tst.l	d4					;any jobs in tree ?
 	bne l4					;yes, try again, waiting for one to exit

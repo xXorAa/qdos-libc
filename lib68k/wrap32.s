@@ -1,31 +1,31 @@
 #
-!	wrap32.s
-!
-!	Wrapper routine to help test 32 bit support routines
-!
-!	Amendmet History:
-!	~~~~~~~~~~~~~~~~~
-!	25 Aug 00	DJW   - First Version
+;	wrap32.s
+;
+;	Wrapper routine to help test 32 bit support routines
+;
+;	Amendmet History:
+;	~~~~~~~~~~~~~~~~~
+;	25 Aug 00	DJW   - First Version
 
 #include "68kconf.h"
 
-	SECTION TEXT
+	.text
 
-!	Routines that take two long long parameters and a results pointer
+;	Routines that take two long long parameters and a results pointer
 
-	XDEF	_Xlmul
-	XDEF	_Xulmul
-	XDEF	_Xldiv
-	XDEF	_Xuldiv
-	XDEF	_Xlrem
-	XDEF	_Xulrem
+	.globl	_Xlmul
+	.globl	_Xulmul
+	.globl	_Xldiv
+	.globl	_Xuldiv
+	.globl	_Xlrem
+	.globl	_Xulrem
 
-	XREF	.Xlmul
-	XREF	.Xulmul
-	XREF	.Xldiv
-	XREF	.Xuldiv
-	XREF	.Xlrem
-	XREF	.Xulrem
+	.extern	.Xlmul
+	.extern	.Xulmul
+	.extern	.Xldiv
+	.extern	.Xuldiv
+	.extern	.Xlrem
+	.extern	.Xulrem
 
 _Xlmul:
 	lea 	.Xlmul,a0
@@ -53,34 +53,34 @@ _Xulrem:
 
 shared:
 	lea 	rtsaddr(pc),a1
-	move.l	(a7)+,(a1)			! save return address
-	jsr 	(a0)				! call support routine
-	move.l	(a7),a0 			! get results area address
-	move.l	d0,(a0) 			! move results to results area
-	move.l	rtsaddr(pc),a0		! get original return address
-	sub.l	#8,a7				! pretend parameters were NOT removed
-	jmp 	(a0)				! return to calling point
+	move.l	(a7)+,(a1)			; save return address
+	jsr 	(a0)				; call support routine
+	move.l	(a7),a0 			; get results area address
+	move.l	d0,(a0) 			; move results to results area
+	move.l	rtsaddr(pc),a0		; get original return address
+	sub.l	#8,a7				; pretend parameters were NOT removed
+	jmp 	(a0)				; return to calling point
 
 
 rtsaddr:
-	dc.l	0
+	.dc.l	0
 
 
-!	Assign op routines
+;	Assign op routines
 
-	XDEF	_Xaslmul
-	XDEF	_Xasulmul
-	XDEF	_Xasldiv
-	XDEF	_Xasuldiv
-	XDEF	_Xaslrem
-	XDEF	_Xasulrem
+	.globl	_Xaslmul
+	.globl	_Xasulmul
+	.globl	_Xasldiv
+	.globl	_Xasuldiv
+	.globl	_Xaslrem
+	.globl	_Xasulrem
 
-	XREF	.Xaslmul
-	XREF	.Xasulmul
-	XREF	.Xasldiv
-	XREF	.Xasuldiv
-	XREF	.Xaslrem
-	XREF	.Xasulrem
+	.extern	.Xaslmul
+	.extern	.Xasulmul
+	.extern	.Xasldiv
+	.extern	.Xasuldiv
+	.extern	.Xaslrem
+	.extern	.Xasulrem
 
 _Xaslmul:
 	lea 	.Xaslmul,a0
@@ -107,12 +107,12 @@ _Xasulrem:
 
 shared_as:
 	lea 	rtsaddr(pc),a1
-	move.l	(a7)+,(a1)			! save return address
+	move.l	(a7)+,(a1)			; save return address
 
-	jsr 	(a0)				! call support routine
+	jsr 	(a0)				; call support routine
 
-	sub.l	#8,a7				! pretend parameters NOT removed
-	move.l	rtsaddr(pc),a0		! get original return address
-	jmp 	(a0)				! return to calling point
+	sub.l	#8,a7				; pretend parameters NOT removed
+	move.l	rtsaddr(pc),a0		; get original return address
+	jmp 	(a0)				; return to calling point
 
-	END
+	.end

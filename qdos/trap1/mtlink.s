@@ -82,7 +82,7 @@ __sms_rpol:
     .globl __sms_lshd         ; SMS name for call
 __mt_lschd:
 __sns_lshd:
-    moveq.l #$1e,d0 
+    moveq.l #$1e,d0
     bra     do_link
 
     .globl __mt_rschd         ; QDOS name to remove scheduler routine
@@ -124,4 +124,3 @@ do_link:
     move.l  4(a7),a0
     trap    #1
     rts
-

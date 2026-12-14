@@ -12,7 +12,7 @@
 ;                       this source via #include
 ;---------------------------------------------------------------------------
 
-    .text    
+    .text
 
 #if 0				/* as68 is not ready for pc-relative stuff */
 
@@ -28,12 +28,12 @@ RLM.RELO equ    $0A             ; RLM Function to do program relocation
 __progbase:
     bra     START(pc)           ; Jump past job header
 
-    dc.l    0                   ; filler to make up to 6 bytes
-    dc.w    $4AFB               ; jobe header flag at byte 6
+    .dc.l    0                   ; filler to make up to 6 bytes
+    .dc.w    $4AFB               ; jobe header flag at byte 6
 PROGNAME:
-    dc.w    6
-    dc.b    'C_PROG'
-    dc.b    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+    .dc.w    6
+    .dc.b    'C_PROG'
+    .dc.b    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 
 ;************************************************************************
 ;
@@ -76,7 +76,7 @@ RLM_Error:
     jsr     (a1)
     bra     ABORT
 
-msgRLM :    dc.b    0,14,10,' RLM Failure',10
+msgRLM :    .dc.b    0,14,10,' RLM Failure',10
     .even
 
 ;   The relocation worked, so now we try to
@@ -90,7 +90,7 @@ RELOC_OK:
 
 #include    "crtjob.x"
 
-#include    "callRLM.x"
+#include    "callrlm.x"
 #include    "thingtrap.x"
 #include    "super.x"
 #include    "crtdata.x"

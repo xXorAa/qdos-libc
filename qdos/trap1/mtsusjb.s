@@ -40,4 +40,3 @@ __sms_ssjb:                       ; SMS name
     trap    #1
     move.l  (a7)+,d3
     rts
-

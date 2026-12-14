@@ -2,7 +2,7 @@
 ;
 ;   This file simply reports the margin between the actual stack,
 ;   and the bottom of the area allocated to it (as set by crt_o)
-;   A negative value means trouble as you are overwriting data areas!
+;   A negative value means trouble as you are overwriting data areas;
 ;
 ; AMENDMENT HISTORY
 ; ~~~~~~~~~~~~~~~~~

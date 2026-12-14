@@ -17,7 +17,7 @@
 ;						trap #1 to allow for systems where the trap is not
 ;						available and a vector has to be called instead.
 ;
-;	13 Apr 94	DJW   - There was no allowance made for the fact that the 
+;	13 Apr 94	DJW   - There was no allowance made for the fact that the
 ;						first parameter could be 0.
 ;
 ;	14 Apr 94	DJW   - Added underscore to entry point for name hiding

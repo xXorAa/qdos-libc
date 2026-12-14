@@ -10,9 +10,9 @@
 ;   int iscon( chanid_t chanid, timeout_t timeout)
 ;
 ; ------------------------------------------------------------------
-;  N.B. This may not be the best way to do this!   It has been
+;  N.B. This may not be the best way to do this;   It has been
 ;       found that certain disk interfaces (such as the Sandy one)
-;       incorrectly respond to this with no error!
+;       incorrectly respond to this with no error;
 ;-------------------------------------------------------------------
 ; AMENDMENT HISTORY
 ; ~~~~~~~~~~~~~~~~~
@@ -51,4 +51,3 @@ err:
     beq     ok              ; ... still OK
     moveq   #0,d0           ; false - is not a console channel
     bra     fin
-

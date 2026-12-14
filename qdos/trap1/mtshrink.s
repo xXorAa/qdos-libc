@@ -2,7 +2,7 @@
 ;           m t _ s h r i n k
 ;
 ; routine to shrink a ql common heap item.
-; needs messing about in supervisor mode. 
+; needs messing about in supervisor mode.
 ; equal to c routine
 ;   int mt_shrink( char *block, long newsize)
 ;
@@ -52,7 +52,7 @@ bigenuf:
     move.l  a2,a3               ; start of blocks heap header
     add.l   d2,a3               ; + newsize
 
-; a3 = start of new block we are creating in order to free, 
+; a3 = start of new block we are creating in order to free,
 ; thus shrinking old block.
 
 ; set the header of the new block up for a free
@@ -80,4 +80,3 @@ bigenuf:
 fin:
     movem.l (a7)+,d2/d3/a2/a3
     rts
-

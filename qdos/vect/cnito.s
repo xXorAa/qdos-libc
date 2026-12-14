@@ -1,7 +1,7 @@
 ;
 ;       c n _ i t o
 ;
-; QDOS vectors to convert a number to DECIMAL/HEX/BINARY 
+; QDOS vectors to convert a number to DECIMAL/HEX/BINARY
 ; ASCII strings
 ;
 ; Equivalent to C routines of the form:
@@ -93,4 +93,3 @@ loop:
     move.l  d1,d0               ; set character count (for cn_itod())
     movem.l (a7)+,d2-d3/a2-a3   ; restore register variables
     rts
-

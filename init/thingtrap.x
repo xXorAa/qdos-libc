@@ -60,7 +60,7 @@ ERR.ITNF    equ     -7          ; Error: Not Found
 ERR.NIMP    equ     -19         ; Error: Mot Implemented
 
 thing_vector:
-    dc.l    0       ; we use this to decide what to do
+    .dc.l    0       ; we use this to decide what to do
                     ; 0    = do not know (initial state)
                     ; -ve = TRAP interface available
                     ; +ve = Address of UTILITY THING
@@ -92,7 +92,7 @@ check_vector:
 use_vector:
     move.l  (a4),a4                 ; get saved thing vector
     cmp.l   #TH_MAGIC,(a4)          ; is this actually a thing ?
-    bne     missing                 ; ... apparently not 
+    bne     missing                 ; ... apparently not
     cmp.l   #-1,THH_TYPE(a4)        ; check it is still THING we want
     bne     missing                 ; ... apparently not ?
     move.l  THH_ENTR(a4),a4         ; OK, so entry vector
@@ -124,9 +124,9 @@ found:
     jsr     __superend              ; exit from supervisor level
     move.l  TH_THING(a0),a0         ; get THING base
     cmp.l   #TH_MAGIC,(a0)          ; is this actually a thing ?
-    bne     test_trap               ; no !  Check for the TRAP then...
+    bne     test_trap               ; no ;  Check for the TRAP then...
     cmp.l   #-1,THH_TYPE(a0)        ; is this the thing utility vector ?
-    bne     test_trap               ; no !  Check for the TRAP then...
+    bne     test_trap               ; no ;  Check for the TRAP then...
 
 ;   The vector has been found.  To avoid the overhead of repeating this check
 ;   every time, we will save the address.

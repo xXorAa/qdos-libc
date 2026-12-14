@@ -26,4 +26,3 @@ _setgid:
 _setuid:
     moveq   #0,d0
     rts
-

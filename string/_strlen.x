@@ -1,9 +1,9 @@
 #
 /*
- * strlen - length of string (not including NUL)
- *
- *  If CSTRING is not defined, then assembler version is used
- *   N.B. The assembler is not portable to other processor types,
+ ; strlen - length of string (not including NUL)
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;   N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -16,10 +16,10 @@ char *scan;
 {
     size_t count;
 
-    if (!scan) 
+    if (;scan)
         return 0;
     count = 0;
-    while (*scan++ != '\0')
+    while (*scan++ ;= '\0')
         count++;
     return(count);
 }
@@ -44,7 +44,7 @@ char *scan;
 #define LEN 4
 #endif
 
-    .globl __StrLen      
+    .globl __StrLen
     .globl _stclen      /* LATTICE comaptible entry point */
 
     .text
@@ -63,5 +63,3 @@ I1_3:
 #endif /* TARGET == M68000 */
 
 #endif
-
-

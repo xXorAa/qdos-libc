@@ -11,12 +11,12 @@ Changes by Thierry Godefroy:
   "w" but actually expand as " l" and " w" with the buggy GNU cpp), have
   been removed and replaced by one macro for each instruction (e.g. the
   "MOVE_" macro expanding either in "move.l" or "move.w").
-  The changed files are: frexp.s, ldexp.s, modf.s, modff.s and Xerror.s.
+  The changed files are: frexp.s, ldexp.s, modf.s, modff.s and xerror.s.
 
 - #ifdef GCC_MATH ... #endif sections added so to implement math
   functions compatible with qdos-gcc (no stack tidying on exit).
 
-- Added #include "ieeeconf.h" to Ydftoul.s.
+- Added #include "ieeeconf.h" to ydftoul.s.
 
 - Added the missing "END" macro to some files.
 
@@ -29,10 +29,10 @@ Changes by Thierry Godefroy:
   or.l #0x800000,dn and bset #20,dn instead of or.l #0x100000,dn (one less
   word in opcode, 4 less clock cycles, 8 less on 68008), addq.l #n,sp instead
   of lea n(sp),sp (one less word in opcode, 8 less clock cycles on 68008),
-  tst.w dn instead of cmp.w #0,dn (in Xnorm4.s and Xnorm8.s !?!), two
+  tst.w dn instead of cmp.w #0,dn (in xnorm4.s and xnorm8.s !?!), two
   subq.l/addq.l #8,sp instead of sub.l/add.l #16,sp (one less word in opcode,
   8 less clock cycles on 68008, same clock cycles number on better processors).
-  In Ysftodf.s, replaced:
+  In ysftodf.s, replaced:
 	lea 	4(sp),a0		! value address
 	subq.l	#8,sp			! reserve space for result
 	move.l	sp,a1
@@ -47,8 +47,8 @@ Changes by Thierry Godefroy:
 - Replaced occurences of roxl #1,-(a0) by the _VALID_ roxl -(a0)
 
 
-- Put gcc-qdos specific stuff in new files:	GYdfadd.s GYdfdiv.s GYdfltodf.s
-						GYdfmul.s GYdftol.s GYdftosf.s
-						GYsfadd.s GYsfdiv.s GYsfltosf.s
-						GYsfmul.s GYsftodf.s GYsftol.s
+- Put gcc-qdos specific stuff in new files:	gydfadd.s gydfdiv.s gydfltodf.s
+						gydfmul.s gydftol.s gydftosf.s
+						gysfadd.s gysfdiv.s gysfltosf.s
+						gysfmul.s gysftodf.s gysftol.s
   Files still with with GCC_MATH_FULL in them: all others Y*.s plus *cmp.s

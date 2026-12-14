@@ -62,11 +62,11 @@ wmd_d1:
 SAVEREG equ 8+4                 ; size of saved registers + return address
 
 wmd_comm:
-        movem.l d5/a4,-(sp)             ; (d5 can be smashed by wm.wdraw!)
+        movem.l d5/a4,-(sp)             ; (d5 can be smashed by wm.wdraw;)
         move.l  0+SAVEREG(sp),a4        ; working def
         move.w  d0,a0                   ; save vector offset
         jsr     __wm_chkv               ; Check we know WMAN vector
-        bmi     nowman                  ; ... NO, exit 
+        bmi     nowman                  ; ... NO, exit
 
         jsr     0(a0,d0.l)              ; ... YES, call vector
 
@@ -89,5 +89,3 @@ __wm_wdraw:
 __wm_wrset:
         moveq   #WM.WRSET,d0
         bra     wmd_comm
-
-

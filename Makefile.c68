@@ -29,14 +29,13 @@ DEFINES = -DNOT_REACHED=assert(0)  -DNDEBUG
 #DEFINES = -DNOT_REACHED=assert(0)
 
 CFLAGS = -c -O -Qwarn=7 -Qerror=6 -Qmaxerr=5 -Qregframe=a5 $(DEFINES)
-ASFLAGS = -c
+AS68 ?= as68
+ASFLAGS =
 CPPFLAGS = 
-MAC = qmac
 LIBDIR = pth_LIB_
 
 CC = cc
-AS = cc
-ASM = mac
+AS = $(AS68)
 LD = ld
 CP = cp
 RM = rm
@@ -44,7 +43,7 @@ CO = co
 
 I = $(P)INCLUDE_
 
-.SUFFIXES : _x _s _asm _o _rel _hdr _h
+.SUFFIXES : _x _s _o _rel _hdr _h
 
 #   Program Initialisation routines
 IN = INIT_
@@ -635,7 +634,6 @@ HEADERS =   $(I)arpa_ftp_h      $(I)arpa_inet_h     $(I)arpa_telnet_h \
 
 all :   libc_a  libfpu_a libxt_a libxa_a libxc_a
 
-# all :   libc_a libc_rll
 
 #
 #   Standard C library.
@@ -665,7 +663,7 @@ LIBEND = $(SIGEND)
 
 libc_a : $(HEADERS) $(C68OBJ) $(LIBOBJASM) $(LIBOBJ)\
          $(STDIO) $(LIBSTART) $(LIBEND) $(IN)libc_o \
-         slbstart slblist slbend wlist ylist wlist_rll ylist_rll
+         slbstart slblist slbend wlist ylist
     slb -crv libc_a $(IN)libc_o 
     slb -crv -mslbstart libc_a
     slb -crv -mslblist libc_a
@@ -690,29 +688,29 @@ $(IN)crt_x      :  $(IN)crtjob_x    $(IN)crtdata_x \
 $(IN)crt_o      :  $(IN)crt_x       $(IN)relocGST_x $(IN)relocLD_x \
                    $(IN)proctype_x  $(IN)cache_x    $(IN)Cinit_x \
                    $(IN)crtjob_x    $(IN)crtdata_x 
-    $(CC) -c -I$(C)INIT_ $(IN)crt_x
+    $(AS) $(ASFLAGS) -o $(IN)crt_o $(IN)crt_x
 
 $(IN)crespr_x   :  $(IN)crtdata_x   $(IN)proctype_x  $(IN)cache_x
     @touch  $(IN)crespr_x
 
 $(IN)crespr_o   :  $(IN)crespr_x    $(IN)relocGST_x $(IN)relocLD_x
-    $(CC) -c -I$(C)INIT_ $(IN)crespr_x
+    $(AS) $(ASFLAGS) -o $(IN)crespr_o $(IN)crespr_x
 
 $(IN)crtrll_x   :  $(IN)crtjob_x    $(IN)crtdata_x \
                    $(IN)callRLM_x   $(IN)thingtrap_x
     @touch  $(IN)crtrll_x
 
 $(IN)crtrll_o   :  $(IN)crtrll_x
-    $(CC) -c -I$(C)INIT_ $(IN)crtrll_x
+    $(AS) $(ASFLAGS) -o $(IN)crtrll_o $(IN)crtrll_x
 
 $(IN)asmstart_o : $(IN)asmstart_x
-    $(CC) -c $(IN)asmstart_x
+    $(AS) $(ASFLAGS) -o $(IN)asmstart_o $(IN)asmstart_x
 
 $(IN)qlstart_o  :  $(IN)crt_x       $(IN)relocGST_x $(IN)relocLD_x \
                    $(IN)proctype_x  $(IN)cache_x    $(IN)Cinit_x \
                    $(IN)crtjob_x    $(IN)crtdata_x 
     $(CP) $(IN)crt_x $(IN)qlstart_x
-    $(CC) -c -DGST -I$(IN) $(IN)qlstart_x
+    $(AS) $(ASFLAGS) -DGST -o $(IN)qlstart_o $(IN)qlstart_x
     $(RM) $(IN)qlstart_x
 
 wlist : slblist slbstart slbend $(IN)crt_o
@@ -726,7 +724,7 @@ ylist : slblist slbstart
 slblist: init
         @slb -v -Lslblist_tmp $(C68OBJ) $(LIBOBJASM) $(LIBOBJ) $(STDIO)
         tsort slblist_tmp >slblist
-        @rm -fv libc_a slblist_tmp wlist wlist_rll ylist ylist_rll
+        @rm -fv libc_a slblist_tmp wlist ylist
 
 slbstart : $(LIBSTART)
         @slb -v -Lslbstart_tmp $(LIBSTART)
@@ -737,32 +735,6 @@ slbend : $(LIBEND)
         @slb -v -Lslbend_tmp $(LIBEND)
         tsort slbend_tmp >slbend
         @rm -fv slbend_tmp
-
-#
-#   RLL version of C library
-#   (contains subset of routines in full C library)
-#
-LIBOBJ_RLL= $(THINGS_RLL)   $(QVECT_RLL)    $(TRAP1_RLL)    $(TRAP2_RLL) \
-            $(TRAP3_RLL)    $(QPTR_RLL)     $(QMISC_RLL)    $(LATTICE_RLL) \
-            $(CTYPE_RLL)    $(GEN_RLL)      $(TIME_RLL)     $(SIGNAL) \
-            $(STDLIB_RLL)   $(PWD_RLL)      $(FCNTL_RLL)    $(DIRENT_RLL) \
-            $(UNISTD_RLL)   $(STRING_RLL)   $(STAT_RLL)     $(TERMIOS_RLL) \
-            $(MISC_RLL)     $(DEFAULT_RLL)  $(INIT_RLL)     $(C68OBJ_RLL)
-
-libc_rll : libc_a $(IN)libcrll_o wlist_rll ylist_rll
-    ld -R -S $(IN)libcrll_o $(C68OBJ) $(LIBOBJ_RLL)
-
-slblist_rll:
-        @slb -v -Lslblist_tmp $(LIBOBJ_RLL)
-        tsort slblist_tmp >slblist_rll
-        @rm -fv libc_a slblist_tmp wlist wlist_rll ylist ylist_rll
-
-wlist_rll : $(LIBOBJ_RLL)
-        @slb -vU -Wwlist_rll $(LIBOBJ_RLL)
-
-ylist_rll : $(LIBOBJ_RLL) 
-        @slb -v -Yylist_rll $(LIBOBJ_RLL)
-
 
 #
 #   The following have special rules so that they can be compiled
@@ -778,7 +750,7 @@ $(IN)_envsetup_o : $(IN)_envsetup_c
     $(CC) -Qstackopt=safest $(CFLAGS) $(IN)_envsetup_c
 
 $(STD)_qsort_o : $(STD)_qsort_x
-    $(CC) -Qstackopt=safest $(CFLAGS) $(STD)_qsort_x
+    $(AS) $(ASFLAGS) $(STD)_qsort_x -o $(STD)_qsort_o
 
 # $(Q)getcname_o : $(Q)getcname_c
 #    $(CC) -Qstackopt=minimum $(CFLAGS) $(Q)getcname_c
@@ -796,7 +768,7 @@ $(Q)isdirdev_o : $(Q)isdirdev_c
 #   Default rules
 #
 _x_o:
-    $(CC) $(CPPFLAGS) $(ASFLAGS) $*_x
+    $(AS) $(ASFLAGS) -o $*_o $*_x
 
 #_x,v_o :
 #    $(CO) -p $(COFLAGS) $< >$*_x
@@ -812,15 +784,12 @@ _c_o:
 #    $(RM) $(RMFLAGS) $*_c
 
 _s_o:
-    $(AS) $(ASFLAGS) $<
+    $(AS) $(ASFLAGS) -o $*_o $<
 
 #_s,v_o :
 #    $(CO) -p $(COFLAGS) $< >$*_s
 #    $(AS) $(ASFLAGS) $*_s
 #    $(RM) $(RMFLAGS) $*_s
-
-_asm_o :
-    $(MAC) $*_asm -ERRORS $*_list -BIN $*_o -NOWINDS
 
 _hdr_h:
     packhdr $*_hdr $*_h

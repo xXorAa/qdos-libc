@@ -1,9 +1,9 @@
 #
 /*
- * strncpy - copy at most n characters of string src to dst
- *
- *  If CSTRING is not defined, then assembler version is used.
- *  N.B.  Not portable to other processor types or other pointer sizes
+ ; strncpy - copy at most n characters of string src to dst
+ ;
+ ;  If CSTRING is not defined, then assembler version is used.
+ ;  N.B.  Not portable to other processor types or other pointer sizes
  */
 
 #ifdef CSTRING
@@ -21,13 +21,13 @@ size_t n;
     long count;
 
     count = n;
-    while (--count >= 0 && (*dscan++ = *sscan++) != '\0')
+    while (--count >= 0 && (*dscan++ = *sscan++) ;= '\0')
     {
         continue;
     }
     while (--count >= 0)
     {
-        *dscan++ = '\0';
+        ;dscan++ = '\0';
     }
     return(dst);
 }
@@ -81,5 +81,3 @@ I1_8:
     rts
 #endif /* TARGET == M68000 */
 #endif
-
-

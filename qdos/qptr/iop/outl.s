@@ -39,8 +39,7 @@ __iop_outl:
     move.w  10+SAVEREG(sp),d2   ; CHAR: keep flag
     move.l  12+SAVEREG(sp),a1   ; LONG: Window Size details
 
-    trap    #3                
+    trap    #3
 
     movem.l (sp)+,d2/d3/a2/a3   ; restore saved registers
     rts
-

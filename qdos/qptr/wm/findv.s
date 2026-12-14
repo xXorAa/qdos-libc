@@ -58,7 +58,7 @@ __wm_findv:
     move.l  __WM_vector,d0      ; do we already know answer ?
     bne     findv_rts           ; ... YES, exit quickly
     move.l  4(sp),a0            ; ... NO, put channel ID in A0
-    bsr     shared              ; ... and go to try harder !
+    bsr     shared              ; ... and go to try harder ;
     bpl     findv_rts           ; Error reply, exit immediately
 findv_err:
     moveq   #0,d0               ; ... otherwise set NULL reply
@@ -109,4 +109,3 @@ chk_rts:
 no_wman:
     moveq   #ERR_NOWMAN,d0
     rts
-

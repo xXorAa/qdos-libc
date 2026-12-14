@@ -31,8 +31,7 @@ __sms_hdop:                       ; SMS name
     moveq.l #$11,d0             ; byte code
     move.l  4+SAVEREG(a7),a3    ; param pointer
     trap    #1
-    moveq   #0,d0               ; clear d0 
+    moveq   #0,d0               ; clear d0
     move.b  d1,d0               ; return parameter
     movem.l (a7)+,d5/d7/a3      ; restore registers corrupted by call
     rts
-

@@ -5,7 +5,7 @@
 ;
 ; Equivalent to C routine:
 ;
-;   int iop_rptr( chanid_t chid, timeout_t timeout, short *x, short *y, 
+;   int iop_rptr( chanid_t chid, timeout_t timeout, short *x, short *y,
 ;                       unsigned short term_vect, struct *WM_prec);
 ;
 ; AMEMDMEMT HISTORY
@@ -52,4 +52,3 @@ __iop_rptr:
     move.w  d1,(a2)             ; WORD: Restore new x coord
     movem.l (a7)+,d2-d3/a2-a3
     rts
-

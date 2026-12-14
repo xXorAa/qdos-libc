@@ -12,8 +12,4 @@
 
     .globl  LIBLIST_VER
 
-LIBLIST_VER:   
-
-
-
-
+LIBLIST_VER:

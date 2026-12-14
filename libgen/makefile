@@ -3,15 +3,22 @@
 #
 #   Assumes that Default DATA directory is one containing source and objects
 
-CC=cc
+ifneq ($(filter default undefined,$(origin CC)),)
+CC = qdos-gcc
+endif
 CFLAGS = -c -O -error=5 -warn=6 -maxerr=5 -Qstackopt=maximum
 
-ASFLAGS = -c
+AS68 ?= as68
+ASFLAGS =
 CPPFLAGS = 
-MAC = qmac
 
-AS = cc
-ASM = mac
+AS = $(AS68)
+ifneq ($(filter default undefined,$(origin AR)),)
+AR = m68k-unknown-qdos-ar
+endif
+ifneq ($(filter default undefined,$(origin ARFLAGS)),)
+ARFLAGS = --target=elf32-m68k rcs
+endif
 LD = ld
 RM = rm
 
@@ -19,7 +26,7 @@ S=_
 
 I   =   $(P)INCLUDE_
 
-.SUFFIXES : $(S)x $(S)s $(S)asm $(S)o _rel $(S)hdr $(S)h
+.SUFFIXES : $(S)x $(S)s $(S)o _rel $(S)hdr $(S)h
 
 SRC =       _cescint$(S)c     _hexint$(S)c      _octint$(S)c \
             _intcesc$(S)c     _streadd$(S)c     _stresiz$(S)c \
@@ -46,25 +53,18 @@ XOBJS =     isencrypt$(S)o \
             regcmp$(S)o       regex$(S)o \
             compile$(S)o      step$(S)o         advance$(S)
 
-all:    libgen_a    testprog
+all:    libgen.a    testprog
 
-libgen_a :   $(I)libgen$(S)h $(OBJS) libgen$(S)o slblist
-    slb -crv libgen_a libgen$(S)o
-    slb -crv -mslblist libgen_a
-
-slblist :   $(OBJS) libgen$(S)o
-        @slb -v -Lslblist_tmp $(OBJS)
-        tsort slblist_tmp >slblist
-        @rm -f libgen_a slblist_tmp wlist ylist
-        @slb -v -Wwlist $(OBJS) libgen$(S)o
-        @slb -v -Yylist $(OBJS) libgen$(S)o
+libgen.a :   $(I)libgen$(S)h $(OBJS) libgen$(S)o
+        rm -f $@
+        $(AR) $(ARFLAGS) $@ libgen$(S)o $(OBJS)
 
 testprog: testprog_c $(OBJS)
         cc -otestprog testprog$(S)c $(OBJS)
 
 $(S)x$(S):
     cpp -P $(CPPFLAGS) $*$(S)x $*$(S)s
-    $(AS) $(ASFLAGS) $*$(S)s
+    $(AS68) $*$(S)s -o $*$(S)o
     $(RM) $*$(S)s
 
 _x_s:
@@ -74,10 +74,7 @@ _c$(S):
     $(CC) $(CFLAGS) $<
 
 _s$(S):
-    $(AS) $(ASFLAGS) $<
-
-_asm$(S)o:
-    $(MAC) $*_asm -ERRORS $*_list -BIN $*$(S)o -NOWINDS
+    $(AS68) $< -o $*$(S)o
 
 $(S)hdr$(S)h :
     packhdr $*$(S)hdr $*$(S)h
@@ -86,7 +83,7 @@ clean :
         @rm -fv $(OBJS)
 
 clobber : clean
-        @rm -fv libgen_a slblist wlist ylist
+        @rm -fv libgen.a
 
 #-------------------------- Header file dependencies -------------------------
 

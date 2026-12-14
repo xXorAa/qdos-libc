@@ -3,7 +3,7 @@
 ;
 ; routine to free a thing
 ; equal to C routine
-;	char * sms_fthg( char *name, jobid_t jobid, long * d2, long d3, 
+;	char * sms_fthg( char *name, jobid_t jobid, long * d2, long d3,
 ;			 char * a1, char ** a2 )
 ;
 ; AMENDMENT HISTORY

@@ -4,7 +4,7 @@
 ; routine to create a qdos job
 ; equals C routine
 ;
-;   jobid_t mt_cjob( long codespace, long dataspace, char *startadd, 
+;   jobid_t mt_cjob( long codespace, long dataspace, char *startadd,
 ;                   jobid_t owner,   char **jobadd)
 ;
 ; returns job id or negative error number
@@ -46,4 +46,3 @@ __sms_crjb:                       ; SMS name
 err:
     movem.l (a7)+,d2/d3
     rts
-

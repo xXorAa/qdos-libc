@@ -14,7 +14,7 @@
 ; ~~~~~~~~~~~~~~~~~
 ;   06 Nov 93   DJW   - First version.
 ;                       Developed to remove the need for a number of library
-;                       routines to access the global variable containing 
+;                       routines to access the global variable containing
 ;                       the system variables.  This will make it possible
 ;                       to put them into run-time link libraries.
 
@@ -38,4 +38,3 @@ unknown:
     move.l  a0,d0
     movem.l (sp)+,d1/d2/a0
     rts
-

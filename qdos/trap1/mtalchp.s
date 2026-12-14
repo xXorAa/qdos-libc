@@ -42,7 +42,7 @@
 ;						to say user not interested in reply.
 ;
 ;	09 May 96	DJW   - The check for 'sizegot' being NULL was not working as
-;						an earlier check for 0 caused ERR_BP!
+;						an earlier check for 0 caused ERR_BP;
 ;						(problem reported by Phil Borman)
 ;					  - Corrected D0 value for sms_schp() - added $ to make hex
 

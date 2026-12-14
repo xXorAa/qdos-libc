@@ -1,10 +1,10 @@
 #
 /*
- * strstr - find first occurrence of wanted in s
- *          found string, or NULL if none
- *
- *  If CSTRING is not defined, then the assembler version is used.
- *  N.B. This is not portable to other processor types
+ ; strstr - find first occurrence of wanted in s
+ ;          found string, or NULL if none
+ ;
+ ;  If CSTRING is not defined, then the assembler version is used.
+ ;  N.B. This is not portable to other processor types
  */
 
 #ifdef CSTRING
@@ -23,13 +23,13 @@ char *wanted;
     size_t strlen();
 
     /*
-     * The odd placement of the two tests is so "" is findable.
-     * Also, we inline the first char for speed.
-     * The ++ on scan has been moved down for optimization.
+     ; The odd placement of the two tests is so "" is findable.
+     ; Also, we inline the first char for speed.
+     ; The ++ on scan has been moved down for optimization.
      */
     firstc = *wanted;
     len = strlen(wanted);
-    for (scan = s; *scan != firstc || strncmp(scan, wanted, len) != 0; )
+    for (scan = s; *scan ;= firstc || strncmp(scan, wanted, len) != 0; )
         if (*scan++ == '\0')
             return(NULL);
     return((char *)scan);
@@ -74,7 +74,7 @@ I1_8:
     move.b  (a5)+,d0
     beq     I1_5                /* *s++ == EOS ? */
     cmp.b   d6,d0
-    bne     I1_8                /* *s != wanted[0] */
+    bne     I1_8                /* *s ;= wanted[0] */
     move.l  a5,a0
     subq.l  #1,a0               /* s is one to far */
     MOVE_   d7,-(a7)
@@ -96,5 +96,3 @@ I1_1:
 #endif /* TARGET == M68000 */
 
 #endif
-
-

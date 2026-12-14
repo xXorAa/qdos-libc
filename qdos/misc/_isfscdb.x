@@ -65,5 +65,3 @@ seterror:
     moveq   #0,d0                       ; set error return
 exit:
     rts
-
-

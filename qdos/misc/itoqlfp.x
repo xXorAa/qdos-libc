@@ -16,4 +16,3 @@
 
 _i_to_qlfp:
     jmp     _l_to_qlfp           ; OK as long as int == long
-

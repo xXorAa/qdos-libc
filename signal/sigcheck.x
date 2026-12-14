@@ -34,4 +34,3 @@ __SigCheck:
 havesig:
     move.l  d0,a0                   ; load vector into address register
     jmp     (a0)                    ; call vector (exit via its RTS)
-

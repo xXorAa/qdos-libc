@@ -9,4 +9,3 @@
 
 _strlen:
     jmp     __StrLen
-

@@ -27,7 +27,7 @@
 ;  When the processor type is determined, the results are stored
 ;  into the system variables at offset $a1.
 ;
-;  The Processor type value is encoded as a byte field and put into the 
+;  The Processor type value is encoded as a byte field and put into the
 ;  system variable at $a1(SV.BASE).  This byte is encode as follows:
 ;
 ;  Bit 0       0 = No MMU present
@@ -97,9 +97,9 @@
 ;                 - Numerous typos in comments fixed
 ;
 ;  22 Feb 97 DJW  - Commente out checks for FPU and MMU.
-;                   If you are going to use either of these you should 
-;                   load the FP_SAVE code from George Gwilt which will 
-;                   set up the  appropriate system variables.  Avoids 
+;                   If you are going to use either of these you should
+;                   load the FP_SAVE code from George Gwilt which will
+;                   set up the  appropriate system variables.  Avoids
 ;                   every C68 program having to do this.
 ;
 ;  16 May 98 DJW  - Entry point renamed to __ProcessorType to make visible
@@ -121,7 +121,7 @@
 ;
 ;----------------------------------------------------------------------------
 
-    .text    
+    .text
 
 MMU       equ   $01                 ; => 68851 (or equivalent) MMU
 
@@ -148,7 +148,7 @@ SYS_PTYP equ    $a1             ; Processor type offset in system variables
     .globl  __ProcessorType
 
 CPUTYPE:
-    dc.b    -1              ; CPU type stored locally for fast checking
+    .dc.b    -1              ; CPU type stored locally for fast checking
 
     .even
 
@@ -201,7 +201,7 @@ __ProcessorType:
     cmpa.l  (a2),a0             ; did we change it ?
     bne     PROCTYPE_END        ; ... NO, then it is ROM - assume only 68000
                                 ; we cannot check for MMU and FPU,
-    dc.w    $42c0           
+    .dc.w    $42c0
 ;   MOVE    CCR,D0              ; see if 010 (illegal on 68008/68000)
 
 ;   If we got here it is a 68010
@@ -219,7 +219,7 @@ GOT_000:
 ;   Table used in distinguishing between processors below
 ;   68020 and those that are 68020 or better. Redundant - SNG
 ;
-; cputable:   ; CPU value table 
+; cputable:   ; CPU value table
 ;   dc.l      0
 ;   dc.b      IS020,0,0,0
 ;
@@ -235,7 +235,7 @@ GOT_000:
 ;   (and d1, a0 and a1 are corrupted)
 
 SETUP_NEW_VBR:
-    dc.l    $4e7a4801
+    .dc.l    $4e7a4801
 ;   MOVEC   VBR,D4              ; current vector base register -> d4
 
 ;   Allocate memory to hold vector tables
@@ -254,7 +254,7 @@ COPY_LOOP:
     move.l  (a0)+,(a1)+         ; move one entry
     dbra    d1,COPY_LOOP        ; ... go for next
 
-    dc.l    $4e7BC801
+    .dc.l    $4e7BC801
 ;   MOVEC   A4,VBR              ; a4 -> vector base register
     rts
 
@@ -276,22 +276,22 @@ GOT_020:
     bsr     SETUP_NEW_VBR      ; Go to set up the VBR
 
 ;   For a 68040/60, we need to invalidate the caches.  As a
-;   by-product if this works we know that we have a 68040/60!
+;   by-product if this works we know that we have a 68040/60;
 
     lea     NOT_040(pc),a0
     bsr     SET_VECTORS
-    dc.w    $f4f8               
+    .dc.w    $f4f8
 ;   CPUSHA  BC                  ;  68040: flush and invalidate caches
     move.b  #IS040,d7           ;  ... it is an 68040
 
-*   Now we can find out if the 68040 has a MMU
-*   (i.e. it is a full 68040 or a 68LC040 rather than a 68EC040)
+;   Now we can find out if the 68040 has a MMU
+;   (i.e. it is a full 68040 or a 68LC040 rather than a 68EC040)
 
-*    lea     FPUTYPE(pc),a0      ; set vector again
-*    bsr     SET_VECTORS
-*    dc.w    $f518
-*;   PFLUSHA
-*    addq.b  #MMU,d7
+;    lea     FPUTYPE(pc),a0      ; set vector again
+;    bsr     SET_VECTORS
+;    dc.w    $f518
+;;   PFLUSHA
+;    addq.b  #MMU,d7
 GO_FPU:
     bra     FPUTYPE
 
@@ -317,17 +317,17 @@ SET_VECTORS:
 NOT_040:
     lea     FPUTYPE(pc),a0      ; set vector
     bsr     SET_VECTORS
-    dc.l    $f0002400
+    .dc.l    $f0002400
 ;   PFLUSHA                     ; flush MMU - 68030 or 68020+68851
 
 ;   If we got here we definitely have either
 ;   a 68030, or a 68020+68851.
 ;   In both cases we have a MMU, so flag that anyway
 
-*    ori.b   #MMU,d7             ; set MMU flag
+;    ori.b   #MMU,d7             ; set MMU flag
     lea     GOT_030(pc),a0      ; set another vector
     bsr     SET_VECTORS
-    dc.w    0xf127           
+    .dc.w    0xf127
 ;   PSAVE   -(a7)               ; only for 68851
     bra     FPUTYPE             ; go and look for hardware FPU
 
@@ -337,25 +337,25 @@ GOT_030:
 ;   We next decide whether hardware FP is present
 
 FPUTYPE:
-*    lea     GOT_ALL(pc),a0      ; a0 -> trap handler
-*    bsr     SET_VECTORS
-*    dc.l    $f2800000
-*;   FNOP                        ; See if we have hardware FP at all ?
-*
-*;   We have hardware FP - is it 68881 or 68882/68040/68060?
-*
-*    dc.w    $f327
-*;   FSAVE   -(A7)               ; see if got FPU
-*    addq.b  #IS881,d7           ; Assume 68881
-*    cmp.b   #0x18,1(a7)         ; is it a 68881?
-*    beq     GOT_ALL             ; YES .. we are done
-*    addq.b  #IS882-IS881,d7     ; NO, make a 68882
+;    lea     GOT_ALL(pc),a0      ; a0 -> trap handler
+;    bsr     SET_VECTORS
+;    dc.l    $f2800000
+;;   FNOP                        ; See if we have hardware FP at all ?
+;
+;;   We have hardware FP - is it 68881 or 68882/68040/68060?
+;
+;    dc.w    $f327
+;;   FSAVE   -(A7)               ; see if got FPU
+;    addq.b  #IS881,d7           ; Assume 68881
+;    cmp.b   #0x18,1(a7)         ; is it a 68881?
+;    beq     GOT_ALL             ; YES .. we are done
+;    addq.b  #IS882-IS881,d7     ; NO, make a 68882
 
 ;   It is now time to tidy up as we have our answers
 
 GOT_ALL:
     move.l  a5,a7               ; restore stack
-    dc.l    $4e7b4801
+    .dc.l    $4e7b4801
 ;   MOVEC   D4,VBR              ; reset D4 -> vector base register
 
     lea     -16(a4),a0          ; get area to release (adjusted for header)
@@ -376,4 +376,3 @@ PROCTYPE_EXIT:
     movem.l (sp)+,d4/d5/d7/a2/a4/a5/a6 ; save registers corrupted
 PROCTYPE_RTS:
     rts
-

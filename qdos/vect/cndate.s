@@ -1,8 +1,8 @@
 ;
-;   c n _ d a t e / c v _ i l d a t 
+;   c n _ d a t e / c v _ i l d a t
 ;   c n _ d a y   / c v _ i l d a y
 ;
-;   Does the QDOS-vector for C, to convert a QDOS-format date 
+;   Does the QDOS-vector for C, to convert a QDOS-format date
 ;   (local time in seconds from 1961 Jan 01 00:00:00)
 ;   into:
 ;       - date and time                 cn_date / cv_ildat
@@ -13,17 +13,17 @@
 ;   Assumptions:
 ;       - Function return value passed in d0
 ;       - Compiler must _NOT_ assume that a0, a1, d1 are preserved
-;         in function calls!
+;         in function calls;
 ;
 ;   Equivalent to C routine:
 ;       char *cn_date (char * buffer, long qdos_date)
 ;       char *cn_day  (char * buffer, long_qdos_date)
 ;
-;       buffer must have at least 25 characters for cn_date, 
+;       buffer must have at least 25 characters for cn_date,
 ;                    and at least 7  characters for cn_day
 ;
 ;   cn_day returns a pointer to '\0'-terminated char vector.
-;   WARNING: the result of the function is __N_O_T__ the start of the buffer!!
+;   WARNING: the result of the function is __N_O_T__ the start of the buffer;!
 ;         The result is buffer+2, the first word (Motorola format, 2 bytes)
 ;         holds the length of the string
 ;
@@ -77,12 +77,11 @@ share:
     move.l  8+0(a5),a2          ; get first argument, i.e. pointer to buffer (ascdat)
     move.w  (a1)+,(a2)+         ; move across length word
     move.l  a2,d0               ; set pointer to text part as result
-loop:   
+loop:
     move.b  (a1)+,(a2)+         ; move a byte across
-    dbra    d1,loop             ; go for more until count finished 
+    dbra    d1,loop             ; go for more until count finished
     clr.b   -(a2)               ; ... and add NULL byte
 
     movem.l (a7)+,a2/a6         ; restore saved registers
     unlk    a5                  ; remove conversion buffer
     rts
-

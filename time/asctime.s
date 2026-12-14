@@ -9,4 +9,3 @@
 
 _asctime:
     jmp     __Asctime
-

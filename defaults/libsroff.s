@@ -12,8 +12,4 @@
 
     .globl  LIBSROFF_VER
 
-LIBSROFF_VER:   
-
-
-
-
+LIBSROFF_VER:

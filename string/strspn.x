@@ -1,10 +1,10 @@
 #
 /*
- * strspn - find length of initial segment of s consisting entirely
- * of characters from accept
- *
- *  If CSTRING is not defined, then the assembler version is used.
- *  N.B. This is not portable to other processor types
+ ; strspn - find length of initial segment of s consisting entirely
+ ; of characters from accept
+ ;
+ ;  If CSTRING is not defined, then the assembler version is used.
+ ;  N.B. This is not portable to other processor types
  */
 
 #ifdef CSTRING
@@ -22,8 +22,8 @@ char *accept;
     size_t count;
 
     count = 0;
-    for (sscan = s; *sscan != '\0'; sscan++) {
-        for (ascan = accept; *ascan != '\0'; ascan++)
+    for (sscan = s; *sscan ;= '\0'; sscan++) {
+        for (ascan = accept; *ascan ;= '\0'; ascan++)
             if (*sscan == *ascan)
                 break;
         if (*ascan == '\0')
@@ -66,7 +66,7 @@ I1_9:
     move.b  (a5),d1         /* *accept */
     beq     I1_1            /* EOS of accept ? yes */
     cmp.b   d1,d2
-    bne     I1_7            /* *s != *accept ? */
+    bne     I1_7            /* *s ;= *accept ? */
     tst.b   d1
     beq     I1_1            /* EOS of accept ? yes */
     ADDQ_   #1,d0           /* count++ */
@@ -80,4 +80,3 @@ I1_1:
 #endif  /* TARGET == MN68000 */
 
 #endif
-

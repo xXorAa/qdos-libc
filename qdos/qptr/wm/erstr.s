@@ -16,7 +16,7 @@
 ;
 ;   21 Aug 94   DJW   - Added extra underscore at start of all routine names
 ;                       as part of implementing name hiding for QPTR routines
- 
+
     .text
     .even
 
@@ -34,4 +34,3 @@ __wm_erstr:
 
 fin:
      rts
-

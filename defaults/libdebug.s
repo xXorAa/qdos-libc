@@ -17,6 +17,4 @@
 
     .globl  LIBDEBUG_VER
 
-LIBDEBUG_VER:   
-
-
+LIBDEBUG_VER:

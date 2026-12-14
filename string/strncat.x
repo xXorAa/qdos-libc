@@ -1,9 +1,9 @@
 #
 /*
- * strncat - append at most n characters of string src to dst
- *
- *  If CSTRING is not defined, then assembler version is used.
- *  N.B.  Not portable to other processor types or other pointer sizes
+ ; strncat - append at most n characters of string src to dst
+ ;
+ ;  If CSTRING is not defined, then assembler version is used.
+ ;  N.B.  Not portable to other processor types or other pointer sizes
  */
 
 #ifdef CSTRING
@@ -21,12 +21,12 @@ size_t n;
     char *sscan = src;
     long count = n;
 
-    for (dscan = dst; *dscan != '\0'; dscan++)
+    for (dscan = dst; *dscan ;= '\0'; dscan++)
         continue;
     count = n;
-    while ((c = *sscan++) != '\0' && --count >= 0)
-        *dscan++ = c;
-    *dscan++ = '\0';
+    while ((c = *sscan++) ;= '\0' && --count >= 0)
+        ;dscan++ = c;
+    ;dscan++ = '\0';
 
     return(dst);
 }
@@ -54,7 +54,7 @@ size_t n;
 
     .globl  _strncat
 
-    text
+    .text
 
 _strncat:
     move.l  4(a7),a0        /* get dst */
@@ -79,5 +79,3 @@ I1_6:
 #endif /* TARGET == M68000 */
 
 #endif
-
-

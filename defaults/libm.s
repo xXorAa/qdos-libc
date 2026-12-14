@@ -17,8 +17,4 @@
 
     .globl  LIBM_VER
 
-LIBM_VER:   
-
-
-
-
+LIBM_VER:

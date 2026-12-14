@@ -63,4 +63,3 @@ __wm__pnsc:
         bmi     pan_rts
         move.l  d0,a2
         jmp     WM.PANSC(a2)              ; wm_mhit
-

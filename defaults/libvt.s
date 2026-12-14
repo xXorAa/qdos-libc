@@ -17,8 +17,4 @@
 
     .globl  LIBVT_VER
 
-LIBVT_VER:   
-
-
-
-
+LIBVT_VER:

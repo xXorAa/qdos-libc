@@ -1,31 +1,31 @@
 #
 /*
- *       s t a c k c h e c k
- *
- *  This file is used to check that the stack has not overflowed the
- *   area allocated for it.
- *
- *   Equivalent to C routine:
- *
- *      long stackcheck (void)
- *
- *   The return values are:
- *          0       Check failed
- *          +ve     Current margin
- *
- * AMENDMENT HISTORY
- * ~~~~~~~~~~~~~~~~~
- *  18 Nov 93   DJW   - Rewrote in assembler
+ ;       s t a c k c h e c k
+ ;
+ ;  This file is used to check that the stack has not overflowed the
+ ;   area allocated for it.
+ ;
+ ;   Equivalent to C routine:
+ ;
+ ;      long stackcheck (void)
+ ;
+ ;   The return values are:
+ ;          0       Check failed
+ ;          +ve     Current margin
+ ;
+ ; AMENDMENT HISTORY
+ ; ~~~~~~~~~~~~~~~~~
+ ;  18 Nov 93   DJW   - Rewrote in assembler
  */
 
 #if 0
 /*
- *  C version
+ ;  C version
  */
 #include "libc.h"
 #include <qdos.h>
 
-extern  long    _spbase, sptop;
+.extern  long    _spbase, sptop;
 
 long   stackcheck()
 {
@@ -37,7 +37,7 @@ long   stackcheck()
 #else
 
 /*
- *  Assembler version
+ ;  Assembler version
  */
     .text
     .globl _stackcheck
@@ -52,4 +52,3 @@ fin:
     rts
 
 #endif
-

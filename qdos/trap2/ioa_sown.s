@@ -16,7 +16,7 @@
 ;	25 Mar 95	DJW   - First version.
 ;						Have not bothered to name hide this routine as
 ;						free-standing file not used by any other library
-;						module (yet at least!)
+;						module (yet at least;)
 
 	.text
 	.even

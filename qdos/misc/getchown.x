@@ -36,4 +36,3 @@ __get_chown:
     move.l  CHN_OWNR(a0),d0     ; set owner as reply
 fin:
     rts
-

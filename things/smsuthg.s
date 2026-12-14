@@ -22,12 +22,12 @@
 ;                       (Problem reported by David Gilham).
 ;
 ;   18 Dec 95   DJW   - Changed to allow for 'a2' parameter to be NULL.
-;                       Removed double remove of registers!
+;                       Removed double remove of registers;
 ;                       Problem and fixes provided by Jonathan Hudson
 ;
 ;   25 Sep 00   TG    - Optimized code.
 ;                     - When an error occures, does not try to set the return
-;                       parameters from random values... just exit !
+;                       parameters from random values... just exit ;
 
     .text
     .even
@@ -72,4 +72,3 @@ fin:
 	movem.l	(sp)+,d3/d4/a2/a3	; restore saved registers
 	unlk	a5			; remove stack workspace
 	rts
-

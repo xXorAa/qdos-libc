@@ -60,7 +60,7 @@ int readkbd_move(chanid_t chanid, timeout_t timeout, char *char_pointer)
 	struct QLRECT sizpos[1];
 	struct QLRECT limits[1];
 	struct QLRECT wdef[1];
-	const struct scrn_info *sddata; 		/* Standard screen control block */
+	struct scrn_info *sddata; 		/* Standard screen control block */
 	const struct scrn_xinfo *qptrdata;		/* Extended screen control block */
 	short px,py,dx,dy;
 	char cursor_state;

@@ -68,4 +68,3 @@ wmd_comm:
 wmd_rts:
         movem.l (sp)+,d3/a2-a4
         rts
-

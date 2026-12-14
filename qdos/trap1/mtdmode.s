@@ -46,4 +46,3 @@ __sms_dmod:                     ; SMS name
     move.w  d2,(a1)             ; set display
     movem.l (a7)+,d2/a0-a1/a3-a4
     rts
-

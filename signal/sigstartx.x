@@ -24,5 +24,4 @@
     .globl  __SigInitVector;
 
 __SigInitVector:
-    dc.l    0
-
+    .dc.l    0

@@ -1,18 +1,18 @@
 #
 /*
- *      q l f p t o d _ x
- *
- *  Routine to convert a QL float to a double.
- *
- *  Handles both the Motorola Fast Floating Point Format
- *  and also the IEEE format.
- *
- *  Equivalent to c routine :-
- *      double qlfp_to_d( struct qlfloat *qlfp)
- *
- * AMENDMENT HISTORY
- * ~~~~~~~~~~~~~~~~~
- *   06 Nov 93   DJW   - Added underscore to entry point names
+ ;      q l f p t o d _ x
+ ;
+ ;  Routine to convert a QL float to a double.
+ ;
+ ;  Handles both the Motorola Fast Floating Point Format
+ ;  and also the IEEE format.
+ ;
+ ;  Equivalent to c routine :-
+ ;      double qlfp_to_d( struct qlfloat *qlfp)
+ ;
+ ; AMENDMENT HISTORY
+ ; ~~~~~~~~~~~~~~~~~
+ ;   06 Nov 93   DJW   - Added underscore to entry point names
  */
 
 #include <float.h>
@@ -134,4 +134,3 @@ positive:
     rts
 
 #endif
-

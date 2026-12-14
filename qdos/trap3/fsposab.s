@@ -32,7 +32,7 @@
 ;
 ;   23 Feb 96   DJW   - Split off fs_posab/fs_posre into own source file.
 ;                     - Added check for position parameter being 0 which
-;                       means user forgot indirection!  Safety check really.
+;                       means user forgot indirection;  Safety check really.
 
 
     .text
@@ -74,4 +74,3 @@ L2:
 L3:
     movem.l (a7)+,d3/a2/a3       ; restore registers used
     rts
-

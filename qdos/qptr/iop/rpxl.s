@@ -5,7 +5,7 @@
 ;
 ; Equvalent to C routine:
 ;
-;   int iop_rpxl( chanid_t chid, timeout_t timeout, short *x, short *y, 
+;   int iop_rpxl( chanid_t chid, timeout_t timeout, short *x, short *y,
 ;                              short scan,  short *colour);
 ;
 ; AMENDEMENT HISTORY
@@ -58,4 +58,3 @@ UPDOWN:
 NOSCAN:
     movem.l (a7),d2-d3/a2-a3
     rts
-

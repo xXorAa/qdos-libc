@@ -6,7 +6,7 @@ BASE=`pwd`
 
 tar -xf --bzip2 "$BASE/pre-compiled.tar.bz2"
 
-# Copy all the binaries that should be compiled with QMAC or GWASS...
+# Copy precompiled objects that are not built from source in this checkout.
 
 DIRS="init defaults qdos/qptr/sprite"
 for j in $DIRS ; do

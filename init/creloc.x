@@ -44,9 +44,9 @@
 ;	After that it will contain the address of the BSS area.
 
 RELOCSTART:
-	dc.l	RELOC_START 	; Start of RELOC area (relocation info for LD v2)
+	.dc.l	RELOC_START 	; Start of RELOC area (relocation info for LD v2)
 UDATASTART:
-	dc.l	UDATA_START 	; Start of UDATA area (relocation info for LD v1)
+	.dc.l	UDATA_START 	; Start of UDATA area (relocation info for LD v1)
 
 ;*************************************************************************
 ;
@@ -71,9 +71,9 @@ LDv1:
 DO_RELOC:
 
 #ifdef GST
-#include	"relocGST.x"
+#include	"relocgst.x"
 #else
-#include	"relocLD.x"
+#include	"relocld.x"
 #endif
 
 	bsr 	__CacheFlush		; Flush caches if present

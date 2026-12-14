@@ -5,7 +5,7 @@
 ;
 ; Equivalent to C routine:
 ;
-;   int iop_wspt( chanid_t chid, timeout_t timeout, short x, short y, 
+;   int iop_wspt( chanid_t chid, timeout_t timeout, short x, short y,
 ;                                                struct sprite *)
 ;
 ; AMENDMENT HISTORY
@@ -42,4 +42,3 @@ __iop_wspt:
 
     move.l  (sp)+,d3
     rts
-

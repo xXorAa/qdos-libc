@@ -27,7 +27,7 @@
 SAVEREG equ 16                  ; size of saved registers
 
 __mt_alres:
-__sms_arpa: 
+__sms_arpa:
     movem.l d2/d3/a2/a3,-(a7)
     moveq.l #$e,d0              ; byte code
     move.l  4+SAVEREG(a7),d1    ; size
@@ -38,4 +38,3 @@ __sms_arpa:
 fin:
     movem.l (a7)+,d2/d3/a2/a3
     rts
-

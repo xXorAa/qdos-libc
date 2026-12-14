@@ -9,4 +9,3 @@
 
 _bzero:
     jmp     __Bzero
-

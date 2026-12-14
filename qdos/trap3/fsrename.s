@@ -73,4 +73,3 @@ fin:
     movem.l (a7)+,d2/d3/a2/a3  ; retore register variables
     unlk    a5              ; remove workspace
     rts
-

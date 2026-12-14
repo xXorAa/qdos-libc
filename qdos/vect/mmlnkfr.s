@@ -38,4 +38,3 @@ __mem_rehp:
     jsr     (a2)                    ; do it
     movem.l (a7)+,d2-d3/a2-a3/a6    ; unstack register variables
     rts
-

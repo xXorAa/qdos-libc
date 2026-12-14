@@ -1,13 +1,13 @@
 #
 /*
- *  memcmp - compare bytes
- *
- *  If CSTRING is not defined, then assembler version is used
- *  N.B. The assembler is not portable to other processor types,
- *
- *  AMENDMENT HISTORY
- *  ~~~~~~~~~~~~~~~~~
- *  01 Oct 94   DJW   - Merged in bcmp() routine into same file.
+ ;  memcmp - compare bytes
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;  N.B. The assembler is not portable to other processor types,
+ ;
+ ;  AMENDMENT HISTORY
+ ;  ~~~~~~~~~~~~~~~~~
+ ;  01 Oct 94   DJW   - Merged in bcmp() routine into same file.
  */
 
 #ifdef CSTRING
@@ -39,10 +39,10 @@ size_t size;
     return(0);
 }
 /*
- *  b c m p
- *
- *  BSD compatible routine to compare memory.
- *  (ANSI uses memcmp instead)
+ ;  b c m p
+ ;
+ ;  BSD compatible routine to compare memory.
+ ;  (ANSI uses memcmp instead)
  */
 
 #include <memory.h>
@@ -107,4 +107,3 @@ I1_2:
 #endif /* TARGET == M68000 */
 
 #endif /* CSTRING */
-

@@ -21,7 +21,7 @@
 ;                     - Added using internal routine to find WMAN vector
 ;
 ;   26 Nov 93   DJW   - Only the top two bytes of the wman vector were
-;                       being used!   Found by Phil Borman.
+;                       being used;   Found by Phil Borman.
 ;                     - Only two bytes of d0 were being set as a reply.
 ;
 ;   21 Aug 94   DJW   - Added extra underscore at start of all routine names
@@ -59,4 +59,3 @@ wme_comm:
 wme_rts:
         move.l  (sp)+,a2
         rts
-

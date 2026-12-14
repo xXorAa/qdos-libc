@@ -1,14 +1,14 @@
 #
 /*
- *			r e a l l o c
- *
- * Routine to do realloc call.
- *
- * AMENDMENT HISTORY
- * ~~~~~~~~~~~~~~~~~
- * May 1995     DJW   - Made a common source file (for tracking reasons) of
- *                      The original C implementation, and the new assembler
- *                      implementation provided by Erling Jacobsen.
+ ;			r e a l l o c
+ ;
+ ; Routine to do realloc call.
+ ;
+ ; AMENDMENT HISTORY
+ ; ~~~~~~~~~~~~~~~~~
+ ; May 1995     DJW   - Made a common source file (for tracking reasons) of
+ ;                      The original C implementation, and the new assembler
+ ;                      implementation provided by Erling Jacobsen.
  */
 
 /* #define C_REALLOC */
@@ -28,22 +28,22 @@ void *realloc  _LIB_F2_( void *,	ptr, \
 	size_t *oldsizeptr, copysize;
 
 	/*
-	 *	If ptr is NULL, then realloc() must act just like malloc()
+	 ;	If ptr is NULL, then realloc() must act just like malloc()
 	 */
 	if (ptr == NULL)
 		return malloc(newsize);
 	/*
-	 *	If newsize is 0, then realloc() must act like free()
+	 ;	If newsize is 0, then realloc() must act like free()
 	 */
 	if (newsize == 0L) {
 		free (ptr);
 		return (NULL);
 	}
 	/*
-	 *	Get a new memory area, copy as much of the contents of the
-	 *	old area as will fit, and then free the old area.
+	 ;	Get a new memory area, copy as much of the contents of the
+	 ;	old area as will fit, and then free the old area.
 	 */
-	if ((ret=(char *)malloc(newsize))!= NULL) {
+	if ((ret=(char *)malloc(newsize));= NULL) {
 		oldsizeptr = (size_t *) (((long)ptr) - 4);
 
 		if (*oldsizeptr > newsize) {
@@ -186,7 +186,7 @@ exp1:   movea.l a1,a2
 
         add.l   d1,(a0)                 ; expand allocation
         lea     0(a1,d1.l),a3           ; a3 points to the new, smaller free area
-        add.l   d1,4(a2)                ; adjust a lot of pointers (!)
+        add.l   d1,4(a2)                ; adjust a lot of pointers (;)
         move.l  (a1),(a3)
         sub.l   d1,(a3)
         move.l  4(a1),4(a3)

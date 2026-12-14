@@ -3,7 +3,7 @@
 ;   Copyright 1992, HaPeSu (Hans-Peter Sulzer)
 ;   (name derived from trap io.QIN, for (C-)STRing and for a max. No. of chars)
 ;   may be included into the C68-compilation system
-;   but MUST NOT be included into commercially sold libraries!!!
+;   but MUST NOT be included into commercially sold libraries;!!
 ;
 ;   function to type in a C-string ('\0'-terminated) into the current
 ;   keyboard queue (similar to Turbo Toolkit command TYPE_IN)
@@ -34,7 +34,7 @@ _qinstrn:
     movem.l a2-a5,-(a7)         ; save some regs
     clr.l   d0                  ; MT.INF
     trap    #1
-    adda.l  #SV_KEYQ,a0 
+    adda.l  #SV_KEYQ,a0
     move.l  a0,a4               ; save copy
     move.w  IO.QIN,a5           ; vector io.qin
     move.l  SAVEREG(a7),a1      ; fetch ptr to string
@@ -77,4 +77,3 @@ fin:
 ; gets(test);
 ; return e;
 ; }
-

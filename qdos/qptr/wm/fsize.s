@@ -45,4 +45,3 @@ __wm_fsize:
 fin:
         movem.l (sp)+,d2/a2/a3
         rts
-

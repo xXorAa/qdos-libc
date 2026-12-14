@@ -50,4 +50,3 @@ __iop_sptr:
 
     movem.l (sp)+,d2/d3/a2
     rts
-

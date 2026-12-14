@@ -41,4 +41,3 @@ __ioa_delf:                   ; SMS entry point
     movem.l (a7)+,d3/a2                 ; restore saved registers
     unlk    a5                          ; remove stack workspace
     rts
-

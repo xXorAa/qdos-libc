@@ -6,7 +6,7 @@
 ;   Assumptions:
 ;       - Function return value passed in d0
 ;       - Compiler must _NOT_ assume that a0, a1, d1 are preserved
-;         in function calls!
+;         in function calls;
 ;
 ;   Equivalent to C routine:
 ;       int     ut_cstr(string1, string2, mode)
@@ -19,7 +19,7 @@
 ;       -1      'string1' is less than 'string2'
 ;       +1      'string1' is greater than 'string2'
 ;
-;   WARNING: 
+;   WARNING:
 ;       The comparison uses the QDOS defined collating sequence, which is
 ;       NOT the same as the ASCII collating sequence
 ;
@@ -46,4 +46,3 @@ __ut_cstr:
     jsr    (a2)             ; do conversion
     movem.l (a7)+,a2/a6     ; restore saved registers
     rts                     ; that's all folks ... answer is in d0
-

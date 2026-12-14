@@ -1,11 +1,11 @@
 #
 /*
- * strerror - map error number to descriptive string
- *
- * This version is obviously somewhat Unix-specific.
- *
- *  If CSTRING is not defined, then assembler version is used
- *   N.B. The assembler is not portable to other processor types,
+ ; strerror - map error number to descriptive string
+ ;
+ ; This version is obviously somewhat Unix-specific.
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;   N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -15,8 +15,8 @@
 char *strerror(errnum)
 int errnum;
 {
-  extern int sys_nerr;
-  extern char *sys_errlist[];
+  .extern int sys_nerr;
+  .extern char *sys_errlist[];
 
   if (errnum > 0 && errnum < sys_nerr)
     return(sys_errlist[errnum]);
@@ -46,7 +46,7 @@ int errnum;
     .data
 
 unknown:
-    dc.b  'unknown error',0
+    .dc.b  'unknown error',0
 
     .globl  _strerror
 
@@ -54,9 +54,9 @@ unknown:
 
 _strerror:
     MOVE_   4(a7),d1        /* get errnum */
-    ble     I1_3            /* errnum <= 0 ? unknown error ! */
+    ble     I1_3            /* errnum <= 0 ? unknown error ; */
     CMP_    _sys_nerr,d1
-    bge     I1_3            /* errnum >= sys_nerr ? unknown error ! */
+    bge     I1_3            /* errnum >= sys_nerr ? unknown error ; */
 #if (INT_MAX == SHRT_MAX)
     ext.l   d1
 #endif
@@ -72,4 +72,3 @@ I1_1:
 #endif /* TARGET == M68000 */
 
 #endif
-

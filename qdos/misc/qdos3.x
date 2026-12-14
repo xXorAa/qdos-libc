@@ -28,5 +28,3 @@ _qdos3:
     movem.l d0/d1/d2/d3/a0/a1/a2/a3,(a5)    ; save returned registers
     movem.l (a7)+,d2-d7/a2-a5               ; restore saved registers
     rts
-
-

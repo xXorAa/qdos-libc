@@ -1,12 +1,12 @@
-*
-* Hotkey.s 
-* 
-* A public domain implementation of the HOTKEY II system for c68
-* Part of the HOTStuff c68 library
-*
-* (c) Jonathan Hudson 1993
-* v0.02 20/12/93                c68 v.4x compatible
-*
+;
+; Hotkey.s
+;
+; A public domain implementation of the HOTKEY II system for c68
+; Part of the HOTStuff c68 library
+;
+; (c) Jonathan Hudson 1993
+; v0.02 20/12/93                c68 v.4x compatible
+;
 
 .globl  _hk_set
 .globl  _hk_reset
@@ -44,10 +44,10 @@ err.nimp 	equ    	-19
 
 .text
 
-*
-*   Use Hotkey system, but be quick .....
-*   Returns hotkey linkage in a3
-*
+;
+;   Use Hotkey system, but be quick .....
+;   Returns hotkey linkage in a3
+;
 
 hk_use:
 	moveq	#sms.uthg,d0
@@ -59,20 +59,20 @@ hk_use:
 fail:
 	tst.l	d0
 	rts
-*
-* Free the Hotkey system
-*
+;
+; Free the Hotkey system
+;
 
 hk_free:
 	moveq	#sms.fthg,d0
 	moveq	#-1,d1
 	lea.l	hk_thing,a0
 	jsr	ThingTrap
-	rts	
+	rts
 
-*
-*   hk_sstbf. Stuff into stuffer buffer
-*
+;
+;   hk_sstbf. Stuff into stuffer buffer
+;
 
 _hk_stbuf:
 	link	a5,#0               	; frame pointer
@@ -87,12 +87,12 @@ hk_go:
 	jsr	(a4)                	; do it
         bra     hks_finish
 
-*
-* hk_set(key, hk_item)
-* hk_reset(newkey, kname)
-* hk_on (kname)
-* hk_off (kname)
-*
+;
+; hk_set(key, hk_item)
+; hk_reset(newkey, kname)
+; hk_on (kname)
+; hk_off (kname)
+;
 
 _hk_set:
 	moveq	#hks.set,d0         	; action needed
@@ -106,7 +106,7 @@ _hk_on:
 _hk_off:
 	moveq	#hks.off,d0         	; action needed
 
-hkset:	
+hkset:
 	link	a5,#0               	; frame pointer
 	movem.l	d2-d4/a2-a4,-(sp)
 	move.b	d0,d4			; save action
@@ -139,9 +139,9 @@ hk_act:
         bsr     FreeDesc
         bra     hks_finish
 
-_hk_fitem:	
+_hk_fitem:
 	link	a5,#0               ; use a5 as frame pointer
-	movem.l	d2-d4/a2-a4,-(sp)   
+	movem.l	d2-d4/a2-a4,-(sp)
 	bsr	hk_use              ; get hot_key
 	bne	hks_done            ; quit if we cant
 
@@ -149,7 +149,7 @@ _hk_fitem:
 
         move.l	8(a5),a1            ; string
 	bsr	MakeDesc
-	move.l  a1,-(sp)		
+	move.l  a1,-(sp)
 	jsr	(a4)                ; do hk.fitem
         move.l  (sp)+,a0
         bsr     FreeDesc
@@ -165,7 +165,7 @@ hks_finish:
 	bsr	hk_free             	; free HK system
 	move.l	(sp)+,d0            	; status
 
-hks_done:	
+hks_done:
 	movem.l	(sp)+,d2-d4/a2-a4
 	unlk	a5
 	rts
@@ -185,9 +185,9 @@ _hk_remov:
         bra     hks_finish
 
 
-*
-*	char * hk_gtbuf(key, &ptr)
-*
+;
+;	char * hk_gtbuf(key, &ptr)
+;
 
 _hk_gtbuf:
 	link	a5,#0               	; frame pointer
@@ -217,7 +217,7 @@ _hk_gtbuf:
 h6:
 	move.b	(a1)+,(a0)+		; copy data
 	dbra	d2,h6			; loop
-h7:	move.b	#0,(a0)			; terminate for 'C'			
+h7:	move.b	#0,(a0)			; terminate for 'C'
         bra     hks_finish
 h8:
 	move.l	#0,(a3)                 ; show NULL
@@ -226,9 +226,9 @@ h9:
         moveq   #-3,d0                  ; no memory
 	bra	hks_finish
 
-*
-*   hk_do.  Do a hot item
-*
+;
+;   hk_do.  Do a hot item
+;
 
 _hk_do:
 	link	a5,#0               	; frame pointer
@@ -243,9 +243,9 @@ _hk_do:
 	move.l	(sp)+,a6
 	bra	hks_finish
 
-*
-*   Create/Kill hot key job
-*
+;
+;   Create/Kill hot key job
+;
 
 _hk_cjob:
 	move.w	#hk.crjob,d0
@@ -262,11 +262,11 @@ hkjob:
 	jsr	(a4)
 	bra	hks_finish
 
-*
-*	Creates a QDOS string descriptor on bottom of the stack from the
-*	'C' string in A1 and the QDOS string in A1. Assumes it fits.
-*	Munges A0, D0, D2
-*
+;
+;	Creates a QDOS string descriptor on bottom of the stack from the
+;	'C' string in A1 and the QDOS string in A1. Assumes it fits.
+;	Munges A0, D0, D2
+;
 A1Len:
         moveq   #0,d0
 l1:     tst.b   0(a1,d0.w)          	; got a nul ?
@@ -290,16 +290,16 @@ MakeDesc:
         move.l  (sp)+,d1                ; size
         move.l  (sp)+,a1                ; C string
         tst.l   d0                      ; OK
-        bne     dd20                    ; NO !!
+        bne     dd20                    ; NO ;!
         move.l  a0,a2                   ; allocated memory
         move.w  d1,(a0)+                ; size
-dd01:   
+dd01:
         move.b  (a1)+,d2
         beq     dd03
-        move.b  d2,(a0)+   
+        move.b  d2,(a0)+
         bra     dd01
 dd03:
-        move.l  a2,a1                   ; alloc'ed memory 
+        move.l  a2,a1                   ; alloc'ed memory
         tst.l   d0
         movem.l (sp)+,a0/a2/a3/d0/d1/d2/d3
 	rts
@@ -316,8 +316,7 @@ FreeDesc:
         rts
 
 hk_thing:
-	dc.w	6
-	dc.b	'Hotkey'
+	.dc.w	6
+	.dc.b	'Hotkey'
 
-	end
-
+	.end

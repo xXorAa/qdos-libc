@@ -33,4 +33,3 @@ __sms_info:                       ; SMS name
     move.l  d1,d0               ; job id
     move.l  (a7)+,d2
     rts
-

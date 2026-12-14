@@ -1,9 +1,9 @@
 #
 /*
- * memcpy - copy bytes
- *
- *  If CSTRING is not defined, then assembler version is used
- *  N.B. The assembler is not portable to other processor types,
+ ; memcpy - copy bytes
+ ;
+ ;  If CSTRING is not defined, then assembler version is used
+ ;  N.B. The assembler is not portable to other processor types,
  */
 
 #ifdef CSTRING
@@ -31,19 +31,19 @@ size_t size;
         s += size-1;
         d += size-1;
         for (n = size; n > 0; n--)
-            *d-- = *s--;
+            ;d-- = *s--;
     } else
         for (n = size; n > 0; n--)
-            *d++ = *s++;
+            ;d++ = *s++;
 
     return((void *)dst);
 }
-/* 
- * memmove
- *
- * Moves a block of memory (safely).
- * Calls memcpy(), so memcpy() had better be safe.
- * Henry Spencer's routine is fine.
+/*
+ ; memmove
+ ;
+ ; Moves a block of memory (safely).
+ ; Calls memcpy(), so memcpy() had better be safe.
+ ; Henry Spencer's routine is fine.
  */
 
 void *memmove(s1, s2, n)
@@ -54,10 +54,10 @@ size_t n;
 }
 
 /*
- *  b c o p y
- *
- *  BSD compatible routine to copy memory.
- *  (ANSI uses memcpy instead)
+ ;  b c o p y
+ ;
+ ;  BSD compatible routine to copy memory.
+ ;  (ANSI uses memcpy instead)
  */
 
 #include <memory.h>
@@ -80,7 +80,7 @@ int  len;
 ;
 ;   01 Oct 94   DJW   - Added extra underscores for name hiding purposes,
 ;                       and changed names to mix case at same time
-;                     - Made changes to use Johnathan Hudsons version that 
+;                     - Made changes to use Johnathan Hudsons version that
 ;                       uses additional registers to get extra speed.
 
 #include <limits.h>
@@ -96,9 +96,9 @@ int  len;
         .globl  __MemCpy
         .globl  __MemMove
         .text
-*
-* _ALL_ these routines are safe with overlapping memory
-*
+;
+; _ALL_ these routines are safe with overlapping memory
+;
 __Bcopy:
 __MovMem:
         move.l  4(sp),a0                ; Source
@@ -142,9 +142,9 @@ memgo:
         movem.l d3-d7/a2-a6,-(sp)   ; save potential register variables
         moveq   #44,d0              ; set count we will move per go
         bra     b00                 ; ,,, and join loop
-b01:    sub.l   d0,a0    
-        movem.l (a0),d2-d7/a2-a6    
-        movem.l d2-d7/a2-a6,-(a1)  
+b01:    sub.l   d0,a0
+        movem.l (a0),d2-d7/a2-a6
+        movem.l d2-d7/a2-a6,-(a1)
 b00:    dbf     d1,b01              ; loop until count expired
         swap    d1                  ; get remainder
         move.w  d1,d0               ; set as count left to do
@@ -152,11 +152,11 @@ b00:    dbf     d1,b01              ; loop until count expired
 
 ;       Now try 8 byte moves
 
-l08:    move.w  d0,d1    
+l08:    move.w  d0,d1
         lsr.l   #3,d0               ; Divide by 8
         bra     b03
-b02:    move.l  -(a0),-(a1)         
-        move.l  -(a0),-(a1)        
+b02:    move.l  -(a0),-(a1)
+        move.l  -(a0),-(a1)
 b03:    dbf     d0,b02
 #if (INT_MAX != SHRT_MAX)
         sub.l   #$10000,d0
@@ -170,7 +170,7 @@ b03:    dbf     d0,b02
 ;       Now try 1 byte moves
 ;       N.B.  We may get here with large counts for unaligned operands
 
-b05:    move.b  -(a0),-(a1)        
+b05:    move.b  -(a0),-(a1)
 b06:    dbf     d0,b05          ; loop until finished
 #if (INT_MAX != SHRT_MAX)
         sub.l   #$10000,d0      ; ... then try for next 64Kb
@@ -210,8 +210,8 @@ b07:    dbf     d1,b08              ; loop until expired
 x08:    move.w  d0,d1
         lsr.l   #3,d0               ; Divide by 8
         bra     b09                 ; join loop
-b0a:    move.l  (a0)+,(a1)+         
-        move.l  (a0)+,(a1)+         
+b0a:    move.l  (a0)+,(a1)+
+        move.l  (a0)+,(a1)+
 b09:    dbf     d0,b0a
 #if  (INT_MAX != SHRT_MAX)
         sub.l   #$10000,d0
@@ -235,4 +235,3 @@ b0c:    dbf     d0,b0b
 #endif /* TARGET == M68000 */
 
 #endif
-

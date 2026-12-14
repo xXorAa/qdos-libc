@@ -36,4 +36,3 @@ __wm_cluns:
         trap    #2
 fin:
         rts
-

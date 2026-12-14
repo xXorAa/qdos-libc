@@ -9,4 +9,3 @@
 
 _bcopy:
     jmp     __Bcopy
-

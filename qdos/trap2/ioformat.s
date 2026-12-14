@@ -45,4 +45,3 @@ __ioa_frmt:
     move.l  (a7)+,d2            ; restore register variables
     unlk    a5                  ; remove stack workspace
     rts
-

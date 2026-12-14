@@ -8,7 +8,7 @@
 ;     int _getcurss(chanid_t chanid);
 ;
 ;   Returns:
-;       -ve     Error occured, or cursor invisible 
+;       -ve     Error occured, or cursor invisible
 ;        0      Cursor off
 ;       +ve     Cursor on
 ;
@@ -52,4 +52,3 @@ __getcurss:
 qq:
     movem.l (a7)+,d2-d4/a2-a4
     rts
-
