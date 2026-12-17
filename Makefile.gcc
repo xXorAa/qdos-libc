@@ -26,6 +26,7 @@
 #   1st October 2000	TG - Changed for qdos-gcc math specific functions.
 
 PREFIX ?= /opt/qdos-gcc/
+.DEFAULT_GOAL := all
 P = $(PREFIX)/bin/
 I = ./include/
 
@@ -922,7 +923,7 @@ lattice:$(LATTICE)
 #   Standard utility capabilities
 #
 # Install the artifacts produced by make.
-install: install-includes $(IN)qlstart.o
+install: libc.a install-includes $(IN)qlstart.o
 	$(INSTALL) -d "$(LIBDIR)"
 	$(INSTALL) -m 644 libc.a "$(LIBDIR)"
 # Although the following should work, the modules are untested. It is better
