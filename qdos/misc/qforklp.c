@@ -26,6 +26,8 @@ pid_t qforklp   _LIB_F5_ (  const jobid_t, owner, \
                             const char *,  argvs, \
                             ..., )
 {
-    return (pid_t)_forkexec( name, 3, chans, &argvs, owner);
+    /* _forkexec and argpack only read the variadic argument vector. */
+    return (pid_t)_forkexec( name, 3, chans,
+                            (char * const *)(void *)&argvs, owner);
 }
 

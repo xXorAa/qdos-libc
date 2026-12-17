@@ -69,6 +69,7 @@
 #define EHOSTUNREACH 65
 #define EALREADY 66
 #define EINPROGRESS 67
+#define EILSEQ 84
 extern int errno;
 extern int sys_nerr;
 extern char *sys_errlist[];

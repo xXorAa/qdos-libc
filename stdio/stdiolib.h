@@ -352,6 +352,8 @@ typedef char size_t_check[((__stdiosize_t) -1) > 0 ? 1 : -1];
 #define F_SHORT		0x0010		/* argument is short */
 #define F_LONG		0x0020		/* argument is long */
 #define F_LONGDOUBLE	0x0040		/* argument is long double */
+#define F_LONGLONG	0x2000		/* argument is long long */
+#define F_CHAR		0x4000		/* argument is char */
 #define F_0X		0x0080		/* 0X instead of 0x */
 #define F_FPFORMATF	0x0100		/* %f format */
 #define F_FPFORMATE	0x0200		/* %e format */

@@ -8,14 +8,23 @@
  */
 
 #include <stdlib.h>
-#include <string.h>
 
-size_t mbstowcs (wchar_t * pwc, const char *s, size_t n)
+size_t mbstowcs(wchar_t *pwc, const char *s, size_t n)
 {
-    size_t  len;
+    size_t count = 0;
 
-    (void) strncpy ((char *)pwc, s, n);
-    len = strlen(s);
-    return (len < n ? len : n);
+    if (pwc == NULL) {
+        while (s[count] != '\0')
+            ++count;
+        return count;
+    }
+
+    while (count < n && s[count] != '\0') {
+        pwc[count] = (wchar_t)(unsigned char)s[count];
+        ++count;
+    }
+    if (count < n)
+        pwc[count] = (wchar_t)0;
+    return count;
 }
 

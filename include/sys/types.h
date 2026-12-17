@@ -14,7 +14,11 @@ typedef long clock_t;
 #endif
 #ifndef _WCHAR_T
 #define _WCHAR_T
+#if defined(__GNUC__) && __GNUC__ >= 3 && defined(__WCHAR_TYPE__)
+typedef __WCHAR_TYPE__ wchar_t;
+#else
 typedef char wchar_t;
+#endif
 #endif
 typedef unsigned long dev_t;
 typedef unsigned char gid_t;

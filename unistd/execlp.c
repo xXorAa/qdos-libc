@@ -25,6 +25,8 @@ int execlp( const char * name, int * chans, const char * argvs, ...)
      *  Fork off another process, searching directory
      *  _pdir_ then _dir_ and returning the new job exit code
      */
-    return (int)_forkexec(name, 3, chans, &argvs, (jobid_t)0);
+    /* _forkexec and argpack only read the variadic argument vector. */
+    return (int)_forkexec(name, 3, chans,
+                          (char * const *)(void *)&argvs, (jobid_t)0);
 }
 

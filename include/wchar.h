@@ -1,94 +1,87 @@
 #ifndef _WCHAR_H
 #define _WCHAR_H
-#ifndef __STDC__
-#define _P_(params) params
-#else
-#define _P_(params) ()
-#endif
-#ifndef NULL
-#define NULL ((void *)0)
-#endif
-#ifndef _SIZE_T
-#define _SIZE_T
-typedef unsigned long size_t;
-#endif
-#ifndef _WCHAR_T
-#define _WCHAR_T
-typedef char wchar_t;
-#endif
-#ifndef _WCTYPE_T
-#define _WCTYPE_T
-typedef short wctype_t;
-#endif
+#include <stdarg.h>
+#include <stddef.h>
+#include <stdio.h>
+#include <time.h>
+
 #ifndef _WINT_T
 #define _WINT_T
+#if defined(__GNUC__) && __GNUC__ >= 3 && defined(__WINT_TYPE__)
+typedef __WINT_TYPE__ wint_t;
+#else
 typedef int wint_t;
 #endif
-#define WEOF EOF
-#define WCHAR_MIN -32767
-#define QCHAR_MAX +32767
-#ifndef _TM_STRUCT
-#define _TM_STRUCT
-struct tm
-{
-int tm_sec;
-int tm_min;
-int tm_hour;
-int tm_mday;
-int tm_mon;
-int tm_year;
-int tm_wday;
-int tm_yday;
-int tm_isdst;
-};
 #endif
-wchar_t * wcscpy _P_((wchar_t *,const wchar_t *));
-wchar_t * wcsncpy _P_((wchar_t *,const wchar_t *,size_t));
-wchar_t * wcscat _P_((wchar_t,const wchar_t *));
-wchar_t * wcsncat _P_((wchar_t *,const wchar_t *,size_t));
-int wcscoll _P_((const wchar_t *,const wchar_t *));
-int wcscmp _P_((const wchar_t *,const wchar_t *));
-int wcsncmp _P_((const wchar_t *,const wchar_t *,size_t));
-size_t wcsxfrm _P_((wchar_t *,const wchar_t *,size_t));
-wchar_t * wcschr _P_((const wchar_t *,wint_t));
-size_t wcscspn _P_((const wchar_t *,const wchar_t *));
-size_t wcslen _P_((const wchar_t *));
-wchar_t wcspbrk _P_((const wchar_t *,const wchar_t *));
-wchar_t * wcsrchr _P_((const wchar_t *,wint_t));
-size_t wcsspn _P_((const wchar_t *,const wchar_t *));
-wchar_t wcstok _P_((wchar_t *,const wchar_t *));
-wchar_t wcswcs _P_((const wchar_t *,const wchar_t *));
-double wcstod _P_((const wchar_t *,wchar_t **));
-long wcstol _P_((const wchar_t *,wchar_t **,int));
-unsigned long wcstoul _P_((const wchar_t *,wchar_t **,int));
-wchar_t * wmemchr _P_((const wchar_t,wchar_t,szie_t));
-int wmemcmp _P_((const wchar_t,const wchar_t,size_t));
-wchar_t * wmemcpy _P_((wchar_t *,const wchar_t *,size_t));
-wchar_t * wmemmove _P_((wchar_t *,const wchar_t *,size_t));
-wchar_t * wmemset _P_((wchar_t *,int,size_t));
-wint_t fgetwc _P_((FILE *));
-wchar_t * fgetws _P_((wchar_t *,int,FILE *));
-wint_t fputwc _P_((wint_t,FILE *));
-int fputws _P_((const wchar_t *,FILE *));
-int fwide _P_((FILE * stream,int orient));
-wint_t getwc _P_((FILE *));
-wint_t getwchar _P_((void));
-wint_t putwc _P_((wint_t,FILE *));
-wint_t putwchar _P_((wint_t));
-wint_t ungetwc _P_((wint_t,FILE *));
-int fwprintf _P_((FILE *,const wchar_t *,...));
-int fwscanf _P_((FILE *,const wchar_t *,...));
-int wprintf _P_((const wchar_t *,...));
-int wscanf _P_((const wchar_t,...));
-int swprintf _P_((wchar_t *,size_t,const wchar_t *,...));
-int swscanf _P_((const wchar_t *,const wchar_t *,...));
-int vfwprintf _P_((FILE *,const wchar_t *,va_list));
-int vwprintf _P_((const wchar_t *,va_list));
-int vswprintf _P_((wchar_t *,size_t,const wchar_t *,va_list));
-#if 0
-int wcswidth _P_((const wchar_t *,size_t));
-int wcwidth _P_((wint_t));
+
+#ifndef WEOF
+#define WEOF ((wint_t)-1)
 #endif
-size_t wcsftime _P_((wchar_t *,size_t,const wchar_t *,const struct tm *));
-#undef _P_
+#ifndef WCHAR_MIN
+#ifdef __WCHAR_MIN__
+#define WCHAR_MIN __WCHAR_MIN__
+#else
+#define WCHAR_MIN 0
+#endif
+#endif
+#ifndef WCHAR_MAX
+#ifdef __WCHAR_MAX__
+#define WCHAR_MAX __WCHAR_MAX__
+#else
+#define WCHAR_MAX 255
+#endif
+#endif
+
+wchar_t *wcscpy(wchar_t *, const wchar_t *);
+wchar_t *wcsncpy(wchar_t *, const wchar_t *, size_t);
+wchar_t *wcscat(wchar_t *, const wchar_t *);
+wchar_t *wcsncat(wchar_t *, const wchar_t *, size_t);
+int wcscoll(const wchar_t *, const wchar_t *);
+int wcscmp(const wchar_t *, const wchar_t *);
+int wcsncmp(const wchar_t *, const wchar_t *, size_t);
+size_t wcsxfrm(wchar_t *, const wchar_t *, size_t);
+wchar_t *wcschr(const wchar_t *, wchar_t);
+size_t wcscspn(const wchar_t *, const wchar_t *);
+size_t wcslen(const wchar_t *);
+wchar_t *wcspbrk(const wchar_t *, const wchar_t *);
+wchar_t *wcsrchr(const wchar_t *, wchar_t);
+size_t wcsspn(const wchar_t *, const wchar_t *);
+wchar_t *wcstok(wchar_t *, const wchar_t *, wchar_t **);
+wchar_t *wcsstr(const wchar_t *, const wchar_t *);
+float wcstof(const wchar_t *, wchar_t **);
+double wcstod(const wchar_t *, wchar_t **);
+long double wcstold(const wchar_t *, wchar_t **);
+long wcstol(const wchar_t *, wchar_t **, int);
+unsigned long wcstoul(const wchar_t *, wchar_t **, int);
+long long wcstoll(const wchar_t *, wchar_t **, int);
+unsigned long long wcstoull(const wchar_t *, wchar_t **, int);
+wchar_t *wmemchr(const wchar_t *, wchar_t, size_t);
+int wmemcmp(const wchar_t *, const wchar_t *, size_t);
+wchar_t *wmemcpy(wchar_t *, const wchar_t *, size_t);
+wchar_t *wmemmove(wchar_t *, const wchar_t *, size_t);
+wchar_t *wmemset(wchar_t *, wchar_t, size_t);
+
+wint_t fgetwc(FILE *);
+wchar_t *fgetws(wchar_t *, int, FILE *);
+wint_t fputwc(wchar_t, FILE *);
+int fputws(const wchar_t *, FILE *);
+int fwide(FILE *, int);
+wint_t getwc(FILE *);
+wint_t getwchar(void);
+wint_t putwc(wchar_t, FILE *);
+wint_t putwchar(wchar_t);
+wint_t ungetwc(wint_t, FILE *);
+int fwprintf(FILE *, const wchar_t *, ...);
+int fwscanf(FILE *, const wchar_t *, ...);
+int wprintf(const wchar_t *, ...);
+int wscanf(const wchar_t *, ...);
+int swprintf(wchar_t *, size_t, const wchar_t *, ...);
+int swscanf(const wchar_t *, const wchar_t *, ...);
+int vfwprintf(FILE *, const wchar_t *, va_list);
+int vfwscanf(FILE *, const wchar_t *, va_list);
+int vwprintf(const wchar_t *, va_list);
+int vwscanf(const wchar_t *, va_list);
+int vswprintf(wchar_t *, size_t, const wchar_t *, va_list);
+int vswscanf(const wchar_t *, const wchar_t *, va_list);
+size_t wcsftime(wchar_t *, size_t, const wchar_t *, const struct tm *);
 #endif

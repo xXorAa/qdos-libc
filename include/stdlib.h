@@ -16,6 +16,7 @@ extern char * optarg;
 extern int optind,opterr,optopt;
 typedef struct { int quot; int rem; } div_t;
 typedef struct {long quot; long rem; } ldiv_t;
+typedef struct {long long quot; long long rem; } lldiv_t;
 #ifdef __STDC__
 #define _P_(params) params
 #else
@@ -73,13 +74,18 @@ gid_t getgid _P_((void));
 int getopt _P_((int,char **,char *));
 int isatty _P_((int));
 long labs _P_((long));
+long long llabs _P_((long long));
 ldiv_t ldiv _P_((long,long));
+lldiv_t lldiv _P_((long long,long long));
 char * mktemp _P_((char *));
 int onexit _P_((int(*)(void)));
 int putenv _P_((char *));
 double strtod _P_((const char *,char **));
 long strtol _P_((const char *,char **,int));
 unsigned long strtoul _P_((const char *,char**,int));
+long long strtoll _P_((const char *,char **,int));
+unsigned long long strtoull _P_((const char *,char **,int));
+long long atoll _P_((const char *));
 int system _P_((const char *));
 char * ttyname _P_((int));
 long utpack _P_((char *));

@@ -6,5 +6,7 @@
 #ifndef NULL
 #define NULL ((void *)0)
 #endif
-#define offsetof(type,identifier) ((size_t)&((type *)0)->identifier)
+#ifndef offsetof
+#define offsetof(type,identifier) __builtin_offsetof(type,identifier)
+#endif
 #endif

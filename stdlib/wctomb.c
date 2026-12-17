@@ -7,15 +7,21 @@
  *  As far as we are concerned all cahracters are the same!
  */
 
+#include <errno.h>
+#include <limits.h>
 #include <stdlib.h>
 
-int wctomb (char * s, wchar_t pwc)
+int wctomb(char *s, wchar_t pwc)
 {
-    if (s == NULL) {
-        return 0;           /* not state dependant encoding */
+    if (s == NULL)
+        return 0;           /* The QDOS execution encoding is stateless. */
+
+    if (pwc < 0 || (unsigned long)pwc > UCHAR_MAX) {
+        errno = EILSEQ;
+        return -1;
     }
 
-    *s = (char)pwc;
-    return (sizeof(char));
+    *s = (char)(unsigned char)pwc;
+    return 1;
 }
 

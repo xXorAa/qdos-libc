@@ -11,6 +11,7 @@
 int isalpha _P_((int));
 int isalnum _P_((int));
 int isascii _P_((int));
+int isblank _P_((int));
 int iscntrl _P_((int));
 int iscsym _P_((int));
 int iscsymf _P_((int));

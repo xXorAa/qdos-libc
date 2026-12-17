@@ -11,15 +11,35 @@
  *  29 Aug 93   DJW   - First Version
  */
 
+#include <errno.h>
+#include <limits.h>
 #include <stdlib.h>
-#include <string.h>
 
-size_t wcstombs (char * s, const wchar_t * pwc, size_t n)
+size_t wcstombs(char *s, const wchar_t *pwc, size_t n)
 {
-    size_t  len;
+    size_t count = 0;
 
-    (void) strncpy (s, (const char *)pwc, n);
-    len = strlen((const char *)pwc);
-    return (len < n ? len : n);
+    if (s == NULL) {
+        while (pwc[count] != (wchar_t)0) {
+            if (pwc[count] < 0 || (unsigned long)pwc[count] > UCHAR_MAX) {
+                errno = EILSEQ;
+                return (size_t)-1;
+            }
+            ++count;
+        }
+        return count;
+    }
+
+    while (count < n && pwc[count] != (wchar_t)0) {
+        if (pwc[count] < 0 || (unsigned long)pwc[count] > UCHAR_MAX) {
+            errno = EILSEQ;
+            return (size_t)-1;
+        }
+        s[count] = (char)(unsigned char)pwc[count];
+        ++count;
+    }
+    if (count < n)
+        s[count] = '\0';
+    return count;
 }
 

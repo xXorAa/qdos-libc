@@ -4,6 +4,9 @@
 #include <sys/types.h>
 #endif
 #include <sys/math.h>
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L
+#include <float.h>
+#endif
 #define max(a,b) ((a)>(b)?(a):(b))
 #define min(a,b) ((a)<=(b)?(a):(b))
 struct exception {
@@ -101,7 +104,9 @@ double yn _P_((int,double));
 double gamma _P_((double));
 double lgamma _P_((double));
 int finite _P_((double));
+#if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 199901L
 int isnan _P_((double));
+#endif
 int unordered _P_((double,double));
 #define acosf(param) (float)acos((double)(param))
 #define asinf(param) (float)asin((double)(param))
@@ -136,6 +141,41 @@ char * gcvt _P_((double,int,char *));
 #ifdef __LIBRARY__
 double _mult _P_((double,double));
 double _poly _P_((double,double *,int));
+#endif
+#if defined(__STDC_VERSION__) && __STDC_VERSION__ >= 199901L && defined(__GNUC__)
+#if FLT_EVAL_METHOD == 0
+typedef float float_t;
+typedef double double_t;
+#elif FLT_EVAL_METHOD == 1
+typedef double float_t;
+typedef double double_t;
+#else
+typedef long double float_t;
+typedef long double double_t;
+#endif
+#define FP_NAN 0
+#define FP_INFINITE 1
+#define FP_NORMAL 2
+#define FP_SUBNORMAL 3
+#define FP_ZERO 4
+#define fpclassify(x) __builtin_fpclassify(FP_NAN, FP_INFINITE, FP_NORMAL, FP_SUBNORMAL, FP_ZERO, (x))
+#define isfinite(x) __builtin_isfinite(x)
+#define isinf(x) __builtin_isinf(x)
+#define isnan(x) __builtin_isnan(x)
+#define isnormal(x) __builtin_isnormal(x)
+#define signbit(x) __builtin_signbit(x)
+#define isgreater(x,y) __builtin_isgreater((x),(y))
+#define isgreaterequal(x,y) __builtin_isgreaterequal((x),(y))
+#define isless(x,y) __builtin_isless((x),(y))
+#define islessequal(x,y) __builtin_islessequal((x),(y))
+#define islessgreater(x,y) __builtin_islessgreater((x),(y))
+#define isunordered(x,y) __builtin_isunordered((x),(y))
+#ifndef INFINITY
+#define INFINITY (__builtin_huge_valf())
+#endif
+#ifndef NAN
+#define NAN (__builtin_nanf(""))
+#endif
 #endif
 #undef _P_
 #endif

@@ -26,6 +26,8 @@
 
 pid_t forklp( const char * name, int * chans, const char * argvs, ...)
 {
-    return (pid_t)_forkexec( name, 3, chans, &argvs, -1);
+    /* _forkexec and argpack only read the variadic argument vector. */
+    return (pid_t)_forkexec( name, 3, chans,
+                            (char * const *)(void *)&argvs, -1);
 }
 

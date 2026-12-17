@@ -58,6 +58,16 @@ typedef struct radix {
 typedef char * (*utof) P((unsigned int, char *, char *));
 typedef char * (*ultof) P((unsigned int, char *, RADIX *));
 
+static char *__ulltoa64 F4(unsigned long long, value, char *, p,
+                           unsigned int, base, const char *, digits)
+{
+  do {
+    *--p = digits[(unsigned int)(value % base)];
+    value /= base;
+  } while (value != 0);
+  return p;
+}
+
 /* unsigned int to string convertors */
 
 static char *__utod F3(register unsigned int, n,
@@ -302,6 +312,8 @@ int __vfprintf F3(FILE *, fp, CONST char *, fmt, VA_LIST, args)
   char sign;				/* conversion is signed */
   char negative;			/* number is negative */
   long vl;				/* conversion temporary */
+  long long sll;			/* signed C99 integer temporary */
+  unsigned long long vll;		/* C99 long long conversion temporary */
   RADIX *radix; 			/* radix descriptor */
   int vi;				/* conversion temporary */
 
@@ -448,12 +460,27 @@ Precision:
 
 /* Short indication */
 	  case 'h':
-	flag = (flag & ~(F_SHORT | F_LONG | F_LONGDOUBLE)) | F_SHORT;
+	if ((flag & F_SHORT) != 0)
+	  flag = (flag & ~(F_SHORT | F_LONG | F_LONGLONG | F_LONGDOUBLE)) | F_CHAR;
+	else
+	  flag = (flag & ~(F_SHORT | F_LONG | F_LONGLONG | F_LONGDOUBLE | F_CHAR)) | F_SHORT;
 	goto Parse_again;
 
 /* Long indication */
 	  case 'l':
-	flag = (flag & ~(F_SHORT | F_LONG | F_LONGDOUBLE)) | F_LONG;
+	if ((flag & F_LONG) != 0)
+	  flag = (flag & ~(F_SHORT | F_LONG | F_LONGDOUBLE | F_CHAR)) | F_LONGLONG;
+	else
+	  flag = (flag & ~(F_SHORT | F_LONG | F_LONGLONG | F_LONGDOUBLE | F_CHAR)) | F_LONG;
+	goto Parse_again;
+
+	  case 'j':
+	flag = (flag & ~(F_SHORT | F_LONG | F_LONGDOUBLE | F_CHAR)) | F_LONGLONG;
+	goto Parse_again;
+
+	  case 'z':
+	  case 't':
+	flag = (flag & ~(F_SHORT | F_LONGLONG | F_LONGDOUBLE | F_CHAR)) | F_LONG;
 	goto Parse_again;
 
 /* Long double indication */
@@ -463,8 +490,12 @@ Precision:
 
 /* Number of bytes output */
 	  case 'n':
-	if ((flag & F_SHORT) != 0)
+	if ((flag & F_CHAR) != 0)
+	  *(VA_ARG(args, signed char *)) = (signed char) bytes;
+	else if ((flag & F_SHORT) != 0)
 	  *(VA_ARG(args, short *)) = (short) bytes;
+	else if ((flag & F_LONGLONG) != 0)
+	  *(VA_ARG(args, long long *)) = (long long) bytes;
 	else if ((flag & F_LONG) != 0)
 	  *(VA_ARG(args, long *)) = (long) bytes;
 	else
@@ -507,7 +538,27 @@ Precision:
 	radix = &__radix[R_DECIMAL];
 
 oxud:
-	if ((flag & F_LONG) != 0) {
+	if ((flag & F_LONGLONG) != 0) {
+	  if (sign) {
+		sll = VA_ARG(args, long long);
+		negative = sll < 0;
+		vll = (unsigned long long)sll;
+		if (negative)
+		  vll = 0ULL - vll;
+	  } else {
+		negative = 0;
+		vll = VA_ARG(args, unsigned long long);
+	  }
+	  if (radix == &__radix[R_OCTAL])
+		q = __ulltoa64(vll, q, 8, "01234567");
+	  else if (radix == &__radix[R_HEXL])
+		q = __ulltoa64(vll, q, 16, "0123456789abcdef");
+	  else if (radix == &__radix[R_HEXU])
+		q = __ulltoa64(vll, q, 16, "0123456789ABCDEF");
+	  else
+		q = __ulltoa64(vll, q, 10, "0123456789");
+	}
+	else if ((flag & F_LONG) != 0) {
 	  if (sign) vl = VA_ARG(args, long);
 	  else		vl = VA_ARG(args, unsigned long);
 	  if ((negative = sign && vl < 0) != 0)
@@ -519,7 +570,10 @@ oxud:
 #endif
 	}
 	else {
-	  if ((flag & F_SHORT) != 0)
+	  if ((flag & F_CHAR) != 0)
+		if (sign) vi = (signed char) VA_ARG(args, int);
+		else     vi = (unsigned char) VA_ARG(args, int);
+	  else if ((flag & F_SHORT) != 0)
 		if (sign) vi = (short) VA_ARG(args, int);
 		else	  vi = (unsigned short) VA_ARG(args, int);
 	  else

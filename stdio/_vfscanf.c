@@ -52,7 +52,9 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
   char noassign;		/* do not do assignment */
   char longdoubleflag;		/* pointer is longdouble */
   char longflag;		/* pointer is long */
+  char longlongflag;		/* pointer is long long */
   char shortflag;		/* pointer is short */
+  char charflag;		/* pointer is signed/unsigned char */
   char fieldok; 		/* this field parsed ok */
   char invertedset; 	/* inverted set */
   char sign;			/* conversion is signed */
@@ -61,6 +63,7 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
   unsigned radix;		/* radix for conversion */
   unsigned lastdigit;		/* last digit (0-9) in radix */
   long longv;			/* long value for conversion */
+  unsigned long long ullvalue;	/* C99 long long value */
   bitstring(cset, CHARSET); /* set for %[] */
 
 /* Prime the look ahead character */
@@ -125,11 +128,34 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 		fieldwidth = fieldwidth * 10 + *fmt++ - '0';
 	}
 
-/* Check for long, short or longdouble pointers */
-	if ((longflag = *fmt == 'l')	   != 0 ||
-	(shortflag = *fmt == 'h')	   != 0 ||
-	(longdoubleflag = *fmt == 'L') != 0)
-	  fmt++;
+/* Check for C99 length modifiers. */
+	longflag = shortflag = longlongflag = charflag = longdoubleflag = 0;
+	if (*fmt == 'h') {
+	  shortflag = 1;
+	  ++fmt;
+	  if (*fmt == 'h') {
+		shortflag = 0;
+		charflag = 1;
+		++fmt;
+	  }
+	} else if (*fmt == 'l') {
+	  longflag = 1;
+	  ++fmt;
+	  if (*fmt == 'l') {
+		longflag = 0;
+		longlongflag = 1;
+		++fmt;
+	  }
+	} else if (*fmt == 'j') {
+	  longlongflag = 1;
+	  ++fmt;
+	} else if (*fmt == 'z' || *fmt == 't') {
+	  longflag = 1;
+	  ++fmt;
+	} else if (*fmt == 'L') {
+	  longdoubleflag = 1;
+	  ++fmt;
+	}
 
 /* Skip whitespace in the input stream */
         if (skipspace || (*fmt != 'c' && *fmt != '[' && *fmt != 'n')) {
@@ -142,6 +168,7 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 
 /* Initialise number conversion --- assume unsigned decimal */
 	longv	  = 0;
+	ullvalue  = 0;
 	negative  = 0;
 	sign	  = 0;
 	radix	  = 10;
@@ -154,6 +181,10 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
           if (!noassign) {
             if (shortflag)
               *VA_ARG(args, short *) = (short) nbytes;
+            else if (charflag)
+              *VA_ARG(args, signed char *) = (signed char) nbytes;
+            else if (longlongflag)
+              *VA_ARG(args, long long *) = (long long) nbytes;
             else if (longflag)
               *VA_ARG(args, long *) = (long) nbytes;
             else
@@ -165,6 +196,7 @@ int __vfscanf F3(register FILE *, fp, register CONST char *, fmt, VA_LIST, args)
 /* Pointer */
 	case 'p':
 	  longflag	= sizeof(void *) > sizeof(unsigned int);
+	  longlongflag = 0;
 	  radix 	= 16;
 	  goto oxud;
 
@@ -233,22 +265,35 @@ oxud:
 	  else
 		break;
 	}
-	longv = longv * radix + ch;
+	if (longlongflag)
+	  ullvalue = ullvalue * radix + ch;
+	else
+	  longv = longv * radix + ch;
 	NEXTCH();
 	fieldok = 1;
 	  }
 
 /* Complete the conversion */	   
 	  if (! noassign) {
-	if (negative)
+	if (longlongflag) {
+	  if (negative)
+		ullvalue = 0ULL - ullvalue;
+	  if (sign)
+		*VA_ARG(args, long long *) = (long long)ullvalue;
+	  else
+		*VA_ARG(args, unsigned long long *) = ullvalue;
+	} else if (negative)
 	  longv = -longv;
-	if (longflag)
+	if (!longlongflag && longflag)
 	  if (sign) *VA_ARG(args, long *)			= longv;
 	  else		*VA_ARG(args, unsigned long *)	= longv;
-	else if (shortflag)
+	else if (!longlongflag && shortflag)
 	  if (sign) *VA_ARG(args, short *)			= (short) longv;
 	  else		*VA_ARG(args, unsigned short *) = (unsigned short) longv;
-	else
+	else if (!longlongflag && charflag)
+	  if (sign) *VA_ARG(args, signed char *) = (signed char)longv;
+	  else     *VA_ARG(args, unsigned char *) = (unsigned char)longv;
+	else if (!longlongflag)
 	  if (sign) *VA_ARG(args, int *)			= (int) longv;
 	  else		*VA_ARG(args, unsigned int *)	= (unsigned int) longv;
 	  }

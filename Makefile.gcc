@@ -29,6 +29,8 @@ PREFIX ?= /opt/qdos-gcc/
 P = $(PREFIX)/bin/
 I = ./include/
 
+HOSTCC ?= cc
+
 # GNU make's built-in CC and AS count as defined even without a tool override.
 ifneq ($(filter default undefined,$(origin CC)),)
 CC = qdos-gcc
@@ -100,7 +102,7 @@ CTYPE_RLL = $(CH)ctype.o    \
         $(CH)isalnum.o  $(CH)isalpha.o  $(CH)isascii.o  $(CH)iscntrl.o \
         $(CH)iscsym.o   $(CH)iscsymf.o  $(CH)isdigit.o  $(CH)isgraph.o \
         $(CH)islower.o  $(CH)isprint.o  $(CH)ispunct.o  $(CH)isspace.o \
-        $(CH)isupper.o  $(CH)isxdigit.o \
+        $(CH)isupper.o  $(CH)isxdigit.o  $(CH)isblank.o \
         $(CH)toascii.o  $(CH)tolower.o  $(CH)toupper.o     
 
 CTYPE = $(CTYPE_RLL)
@@ -263,7 +265,8 @@ STDIO = $(STDIO_RLL) \
         $(IO)getchar.o  $(IO)gets.o     $(IO)getw.o     $(IO)perror.o \
         $(IO)printf.o   $(IO)putc.o     $(IO)putchar.o  $(IO)puts.o \
         $(IO)putw.o     $(IO)remove.o   $(IO)rewind.o   $(IO)scanf.o \
-        $(IO)setbuf.o   $(IO)setvbuf.o  $(IO)sprintf.o  $(IO)sscanf.o \
+        $(IO)setbuf.o   $(IO)setvbuf.o  $(IO)sprintf.o  $(IO)snprintf.o \
+        $(IO)sscanf.o \
         $(IO)tempnam.o  $(IO)tmpfile.o  $(IO)tmpnam.o \
         $(IO)ungetc.o   $(IO)vfprintf.o $(IO)vprintf.o  $(IO)vsprintf.o
 #   Routines that are not used
@@ -334,8 +337,12 @@ STDLIB= $(STDLIB_RLL) \
         $(STD)isatty.o  $(STD)malloc.o  $(STD)mktemp.o \
         $(STD)putenv.o  $(STD)qsort.o   $(STD)rand.o    $(STD)realloc.o \
         $(STD)strtod.o  $(STD)strtod_aux.o \
-        $(STD)strtol.o  $(STD)strtoul.o \
+        $(STD)strtol.o  $(STD)strtoul.o $(STD)strto64.o \
         $(STD)system.o  $(STD)ttyname.o
+
+#   Wide character/string routines
+WIDE_DIR = wchar/
+WIDE = $(WIDE_DIR)wstring.o $(WIDE_DIR)wctype.o
 
 #   String handling routines (defined in string.h and memory.h)
 S =  string/
@@ -663,6 +670,7 @@ HEADERS =   $(I)arpa/ftp.h      $(I)arpa/inet.h     $(I)arpa/telnet.h \
             $(I)setjmp.h        $(I)signal.h        $(I)sms.h \
             $(I)sockaddrcom.h   $(I)sroff.h \
             $(I)std.h       $(I)stdarg.h     $(I)stddef.h \
+            $(I)stdbool.h   $(I)stdint.h     $(I)inttypes.h \
             $(I)stdlib.h    $(I)stdio.h      $(I)string.h  \
             $(I)sys/math.h  $(I)sys/qlib.h \
             $(I)sys/bsdtypes.h  $(I)sys/file.h \
@@ -674,6 +682,29 @@ HEADERS =   $(I)arpa/ftp.h      $(I)arpa/inet.h     $(I)arpa/telnet.h \
             $(I)un.h        $(I)unctrl.h    $(I)unistd.h     $(I)utime.h   \
             $(I)varargs.h \
             $(I)wchar.h     $(I)wctype.h
+
+.PHONY: check-c99 host-check-c99 wide
+check-c99:
+	$(CC) -I$(I) -std=c99 -fno-builtin -fsyntax-only tests/c99/header_smoke.c
+	$(CC) -I$(I) -std=c99 -fno-builtin -fsyntax-only tests/c99/runtime.c
+	$(CC) -I$(I) -std=c99 -fno-builtin -fsyntax-only tests/c99/wide_runtime.c
+	$(CC) -I$(I) -std=c99 -fno-builtin -fsyntax-only tests/c99/math_runtime.c
+
+host-check-c99:
+	@set -e; wide_exe="$${TMPDIR:-/tmp}/qdos-libc-c99-wide.$$$$"; \
+	stdlib_exe="$${TMPDIR:-/tmp}/qdos-libc-c99-stdlib.$$$$"; \
+	math_exe="$${TMPDIR:-/tmp}/qdos-libc-c99-math.$$$$"; \
+	trap 'rm -f "$$wide_exe" "$$stdlib_exe" "$$math_exe"' EXIT; \
+	$(HOSTCC) -std=c99 -Wall -Wextra -Werror -fno-builtin \
+		stdlib/mbtowc.c stdlib/mbstowcs.c stdlib/wctomb.c stdlib/wcstombs.c \
+		wchar/wstring.c wchar/wctype.c tests/c99/wide_runtime.c -o "$$wide_exe"; \
+	"$$wide_exe"; \
+	$(HOSTCC) -std=c99 -Wall -Wextra -Werror -fno-builtin \
+		ctype/isblank.c stdlib/strto64.c tests/c99/stdlib_host.c -o "$$stdlib_exe"; \
+	"$$stdlib_exe"; \
+	$(HOSTCC) -I$(I) -std=c99 -Wall -Wextra -Werror -fno-builtin \
+		tests/c99/math_runtime.c -o "$$math_exe"; \
+	"$$math_exe"
 
 AS68_SOURCES = init/libc.s init/libfpu.s init/librll.s \
 	$(wildcard qdos/qptr/sprite/*.s)
@@ -710,7 +741,7 @@ LIBSTART = $(DF)cstart.o $(IN)cinit.o $(SIGSTART)
 LIBEND = $(SIGEND) $(DF)reloc.o
 
 LIBC_MEMBERS = $(LIBSTART) $(IN)libc.o $(C68OBJ) $(LIBOBJASM) \
-	$(LIBOBJ) $(STDIO) $(LIBEND)
+	$(LIBOBJ) $(STDIO) $(WIDE) $(LIBEND)
 
 libc.a : $(HEADERS) $(LIBC_MEMBERS)
 	$(RM) -f $@
@@ -864,6 +895,8 @@ time:	$(TIME)
 string: $(STRING)
 
 stdlib: $(STDLIB)
+
+wide: $(WIDE)
 
 stat:	$(STAT)
 
@@ -1053,6 +1086,7 @@ $(CH)ispunct.o  :   $(I)ctype.h
 $(CH)isspace.o  :   $(I)ctype.h
 $(CH)isupper.o  :   $(I)ctype.h
 $(CH)isxdigit.o :   $(I)ctype.h
+$(CH)isblank.o  :   $(I)ctype.h
 $(CH)toascii.o  :   $(I)ctype.h
 $(CH)tolower.o  :   $(I)ctype.h
 $(CH)toupper.o  :   $(I)ctype.h
@@ -1249,6 +1283,16 @@ $(STD)isatty.o  :   $(I)stdlib.h    $(I)qdos.h      $(I)fcntl.h
 $(STD)itoa.o    :   $(I)stdlib.h    $(I)qdos.h
 $(STD)labs.o    :   $(I)stdlib.h
 $(STD)ldiv.o    :   $(I)stdlib.h
+$(STD)strto64.o :   $(I)stdlib.h    $(I)ctype.h     $(I)errno.h \
+                    $(I)limits.h
+$(STD)strto64.o :   $(I)inttypes.h
+$(STD)mbtowc.o  :   $(I)stdlib.h $(I)sys/types.h
+$(STD)mbstowcs.o:   $(I)stdlib.h $(I)sys/types.h
+$(STD)wctomb.o  :   $(I)stdlib.h $(I)sys/types.h $(I)errno.h $(I)limits.h
+$(STD)wcstombs.o:   $(I)stdlib.h $(I)sys/types.h $(I)errno.h $(I)limits.h
+$(WIDE_DIR)wstring.o: $(I)wchar.h $(I)stdint.h
+$(WIDE_DIR)wctype.o: $(I)wctype.h $(I)ctype.h $(I)limits.h $(I)string.h
+$(IO)snprintf.o :   $(IO)stdiolib.h $(I)stdio.h $(I)stdarg.h $(I)string.h
 $(STD)malloc.o  :   $(I)stdlib.h    $(I)assert.h    $(I)unistd.h    $(I)qdos.h
 $(STD)mktemp.o  :   $(I)stdlib.h    $(I)string.h    $(I)qdos.h
 $(STD)rand.o    :   $(I)stdlib.h

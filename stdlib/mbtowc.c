@@ -11,17 +11,18 @@
 
 #include <stdlib.h>
 
-int mbtowc (wchar_t *pwc, const char * s, size_t n)
+int mbtowc(wchar_t *pwc, const char *s, size_t n)
 {
-    if (s == NULL) {
-        return 0;               /* No state encoding */
-    }
-    if (pwc != NULL) {
-        *pwc = (wchar_t)*s;
-    }
-    if ( n < sizeof(char)) {
+    unsigned char byte;
+
+    if (s == NULL)
+        return 0;               /* The QDOS execution encoding is stateless. */
+    if (n == 0)
         return -1;
-    }
-    return (*s ? sizeof(char) : 0);    /* width of a character */
+
+    byte = (unsigned char)*s;
+    if (pwc != NULL)
+        *pwc = (wchar_t)byte;
+    return byte == 0 ? 0 : 1;
 }
 

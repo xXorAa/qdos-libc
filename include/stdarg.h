@@ -12,4 +12,5 @@ typedef char *va_list;
 (*((type *)((va_list)((ap) = (void *)((va_list)(ap) + __vasz(type))) \
 - __vasz(type))))
 #define va_end(ap)
+#define va_copy(dest,src) ((dest) = (src))
 #endif
